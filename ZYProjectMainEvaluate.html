@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=10">
+    <title>职业健康档案-评价</title>
+    <link href="Style/common.css" rel="stylesheet" />
+    <link href="Style/ZYProjectMain.css" rel="stylesheet" />
+    <link rel="stylesheet" id="zojian1366" href="Style/ZYProjectMain.css">
+    <script src="Script/json2.js"></script>
+
+    <script type="text/javascript">
+        (function () {
+            var screenWidth = window.screen.width;
+            var linkcss = document.getElementById("zojian1366");
+            if (screenWidth > 1300) {
+                linkcss.setAttribute("href", "Style/zojian2_1366.css")
+            }
+        }())
+    </script>
+    <style type="text/css">
+        .mgBut101 {
+            margin-bottom: 12px;
+        }
+
+        #personListTable tr.active {
+            background: #169BD5;
+            color: #fff;
+        }
+
+        .lxfs {
+            width: 36.4% !important;
+        }
+
+        .tjlb {
+            width: 72.6% !important;
+        }
+        /*公共删除*/
+        #OutModal {
+            height: 220px;
+            width: 400px;
+            background-color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        /*公共删除*/
+        #OutModal2 {
+            height: 220px;
+            width: 300px;
+            background-color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        /*end*/
+
+
+        #TJHistory {
+            position: absolute;
+            top: 0px;
+            background-color: white;
+            width: 850px;
+            height: 400px;
+        }
+
+            #TJHistory table tr:hover {
+                background-color: #169BD5 !important;
+            }
+
+        #SureMakeMBJB {
+            height: 220px;
+            width: 400px;
+            background-color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .reds {
+            color: red;
+            font-size: 13px;
+            line-height: 32px;
+            vertical-align: middle;
+        }
+
+        .disabled {
+            background-color: #F0F0F0;
+        }
+
+        .placeholderSeach {
+            color: #ccc;
+            position: relative;
+            top: -28px;
+            left: 10px;
+        }
+        /* windsurf syf 20260610 患者签名弹窗 IE兼容 */
+        #evPatientSignInner {
+            position: absolute;
+            top: 0px;
+            background-color: white;
+            width: 580px;
+            height: 370px;
+        }
+        #evPatientSignPreviewBox {
+            width: 500px;
+            height: 180px;
+            border: 1px solid #ccc;
+            margin: 0 auto 15px;
+            background: #f9f9f9;
+            text-align: center;
+            line-height: 178px;
+            overflow: hidden;
+        }
+        #evPatientSignPreviewBox img {
+            max-width: 100%;
+            max-height: 178px;
+            vertical-align: middle;
+            line-height: normal;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="divHideClose" class="hide">0</div>
+
+    <div class="alBodyBox ">
+        <object id="print_word" classid="clsid:AC41EA53-EC94-46CA-AD59-52454F3C217A" Width="0" Height="0"></object>
+        <a href="../../ActiveX/PrintWordActiveX-64.msi" id="download_activeX_64" style="display:none;">
+            您还未安装打印插件，请点击这安装打印插件，安装完后请刷新页面
+        </a>
+        <a href="../../ActiveX/PrintWordActiveX-32.msi" id="download_activeX_32" style="display:none;">
+            您还未安装打印插件，请点击这安装打印插件，安装完后请刷新页面
+        </a>
+        <div class="leftPeoBtn hover">
+            <div>
+                <img src="Image/people_left.png" alt="">
+                <p>人</p>
+                <p>员</p>
+                <p>列</p>
+                <p>表</p>
+            </div>
+        </div>
+        <div class="rightBodyBox">
+            <div>
+                <!--信息搜索栏-->
+                <div class="topConBox overflow">
+                    <img src="Image/headerNull.jpg" class="fl headerImg" alt="" id="PicPath">
+                    <div class="fR">
+                        <div class="overflow lh32">
+                            <div class="searchInput fl mr-5">
+                                <input type="text" id="inputValue" maxlength="20" onkeyup="SearchBoxKeyUp()" onkeydown="SearchBoxKeyDown()">
+                                <img src="Image/searchIcon.png" class="hover" alt="">
+                            </div>
+                            <img src="Image/stat1.png" class="fl topStatImg" alt="" id="sumoverImage">
+                        </div>
+                        <div class="overflow mt-5  topSpanBox ">
+                            <span class="c-ff0000" style="font-size:16px;margin-top:-2px;" id="name"></span>
+                            <span class="fl" id="tjbh">体检编号：</span>
+                            <span class="fl" id="unitName">单位：</span>
+                            <span class="fl noMargin" id="SetMealName">体检套餐：</span>
+                        </div>
+                        <div>
+                            <div class="mt-5 sgtzxy flet">
+                                <p id="tjcs">体检次数：次</p>
+                                <p>
+                                    <img src="Image/agentICon.png" alt="">
+                                    <span id="gender">性别：</span>
+                                </p>
+                                <p>
+                                    <img src="Image/ageIcon.png" alt="">
+                                    <span id="age">年龄：</span>
+                                </p>
+                                <p>
+                                    <img src="Image/topSG.png" alt="">
+                                    <span id="tjlx">体检类型：</span>
+                                </p>
+                                <p style="width:170px;padding-right:0px;">
+                                    <img src="Image/topTZ.png" alt="">
+                                    <span id="yhys" style="width:85%;white-space: nowrap;text-overflow: ellipsis;overflow: hidden;">有害因素：</span>
+                                </p>
+                            </div>
+                            <!-- 按钮 -->
+                            <div class="fRig topBtnMargin">
+                                <div>
+                                    <!--<span class="bg-blue btn" id="Close">关闭弹窗</span>-->
+                                    <!--windsurf syf 20260610 患者签名按钮-->
+                                    <span class="bg-blue btn" id="EVPatientSignSpan" onclick="EVShowPatientSignModal()">患者签名</span>
+                                    <span class="bg-blue btn" id="ShenHe">审核</span>
+                                    <span class="bg-blue btn liciJL" style="width:110px">历次结论对比</span>
+                                    <span class="bg-blue btn mxjg">明细结果</span>
+                                    <span class="bg-blue btn wcBtn" style="margin-right:10px">未检项目</span>
+                                </div>
+                            </div>
+
+                            <!-- 清除浮动 -->
+                            <div class="clear"></div>
+                        </div>
+
+                        <!--</div>-->
+                    </div>
+                </div>
+                <!--主体表格-->
+                <div class="centerConBox overflow">
+                    <div class="">
+                        <!--切换栏-->
+                        <div class="Nar">
+                            <ul class="tarNav">
+                                <li class="active" liIndex="0" data-text="基本信息">基本信息</li>
+                                <li liIndex="1" data-text="症状">症状</li>
+                                <li liIndex="2" data-text="职业评价">职业评价</li>
+                                <!--【1892】202304 CJS 复查栏增加id，以便切换隐藏状态-->
+                                <li liIndex="3" data-text="复查" id="tarNav_liReview">复查</li>
+                                <li liIndex="4" data-text="诊断证明书">诊断证明书</li>
+                            </ul>
+                        </div>
+                        <div class="conTenBox">
+                            <!-- 基本信息 -->
+                            <div class="jbxxTarBar">
+                                <!--基本信息-->
+                                <div class="commenBg JBXX">
+                                    <p class="titleCommen">一、基本信息</p>
+
+                                    <div class="" id="JBXXContent" style="box-sizing:border-box;padding-left:22px;">
+                                        <!--第一列-->
+                                        <div class="jbxxInputLin1 f1Let" style="margin-left: -12px;">
+                                            <!-- 姓名 -->
+                                            <div class="w100 overflow">
+                                                <div class="f1Let LengThLeft">姓名:&nbsp;</div>
+                                                <div class="f1Let XmL">
+                                                    <input type="text" id="XM" disabled name="name" value="" class="" maxlength="25" />
+                                                </div>
+
+                                            </div>
+                                            <!-- 年龄 -->
+                                            <div class="mgTop10 overflow">
+                                                <div class="f1Let LengThLeft">年龄:&nbsp;</div>
+                                                <div class="f1Let XmL">
+                                                    <input type="text" id="Age" disabled name="name" value="" class="" maxlength="3" onkeyup="this.value=this.value.replace(/\D/g,'')" />
+                                                </div>
+
+                                            </div>
+                                            <!-- 总工龄 -->
+                                            <div class="mgTop10 overflow">
+                                                <div class="f1Let LengThLeft"><i class="reds">*  </i>总工龄:&nbsp;</div>
+                                                <div class="f1Let glS">
+                                                    <span class="glS_itex">
+                                                        <input type="text" id="ZGL_N" name="name" value="" class="" onkeyup="this.value=this.value.replace(/\D/g,'')" maxlength="2" />
+                                                    </span>
+                                                    <span class="linH32 pad5">年</span>
+                                                    <span class="glS_itex">
+                                                        <input type="number" id="ZGL_Y" name="name" value="" class="" onkeyup="this.value=this.value.replace(/\D/g,'')" maxlength="2" />
+                                                    </span>
+
+                                                    <span class="linH32 pad5">月</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="mgTop10">
+                                                <div class="f1Let LengThLeft">出生日期:&nbsp;</div>
+                                                <div class="f1Let XmL">
+                                                    <input type="text" id="CSNYR" disabled name="name" value="" class="" onclick="WdatePicker()" readonly="true" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!--第二列-->
+                                        <div class="jbxxInputLin2 f1Let">
+                                            <!-- 性别 -->
+                                            <div class="w100 overflow">
+                                                <div class="f1Let LengThLeft">性别:&nbsp;</div>
+                                                <div class="f1Let XmL">
+                                                    <input type="text" id="XB" disabled name="name" value="" class="" onkeyup="this.value=this.value.replace(/\D/g,'')" />
+                                                </div>
+
+                                            </div>
+                                            <!-- 填表日期 -->
+                                            <div class="mgTop10 overflow">
+                                                <div class="f1Let LengThLeft">填表日期：</div>
+                                                <div class="f1Let XmL">
+                                                    <input type="text" onclick="WdatePicker({ minDate:'1900-01-01',maxDate:'%y-%M-%d'})" readonly="true" id="TBRQ" class="" />
+                                                </div>
+                                            </div>
+                                            <!-- 接害工龄 -->
+                                            <div class="mgTop10 overflow">
+                                                <div class="f1Let LengThLeft" style="width:75px;margin-left:-5px"><i class="reds">*  </i>接害工龄:&nbsp;</div>
+                                                <div class="f1Let glS">
+                                                    <span class="glS_itex">
+                                                        <input type="text" name="name" id="JHGL_N" value="" class=""
+                                                               onkeyup="this.value=this.value.replace(/\D/g,'')" maxlength="2" />
+                                                    </span>
+                                                    <span class="linH32 pad5">年</span>
+                                                    <span class="glS_itex">
+                                                        <input type="number" name="name" id="JHGL_Y" value="" class="" maxlength="2" />
+                                                    </span>
+                                                    <span class="linH32 pad5">月</span>
+                                                </div>
+                                            </div>
+                                            <!-- 工种 -->
+                                            <div class="mgTop10">
+                                                <div class="f1Let LengThLeft" style="margin-right:2px !important;"><i class="reds">*  </i>工种:&nbsp;</div>
+                                                <div class="f1Let XmL" style="margin-left: -2px">
+                                                    <div class="selectedBox1 statSelect marLe3 " id="GZ" style="width:100%;border:none !important;">
+                                                        <div class="selected1" id="stateDefaul">
+                                                            <span class="slectContent1" data-id="-1" id="GZText"></span>
+                                                            <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!--第三列-->
+                                        <div class="jbxxInputLin3 f1Let">
+                                            <div class="jbxxInputLin3_item1 overflow">
+                                                <div class="f1Let LengThLeft" style="">体检单位:&nbsp;</div>
+                                                <div class="f1Let dws">
+                                                    <!--<input type="text" id="DWMC" name="name" value="" class="" maxlength="25" style="" />-->
+                                                    <input type="text" id="DWMC" disabled name="name" value="" class="" maxlength="25" />
+                                                </div>
+
+                                            </div>
+                                            <div class="jbxxInputLin3_item2" style="width: 100%">
+                                                <!-- 左边  联系方式、体检类别  -->
+                                                <div class="" style="width:100%;">
+                                                    <div class="overflow mgTop10 mgBut10">
+                                                        <div class="f1Let">
+                                                            <div class="f1Let LengThLeft" style="width:75px;margin-left:-5px"><i class="reds">*  </i>手机号码:&nbsp;</div>
+                                                            <div class="f1Let lxfs">
+                                                                <input type="text" id="LXFS" name="name" value="" class="phoneDw" onkeyup="this.value=this.value.replace(/\D/g,'')" onblur="telcheck()" maxlength="11" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="f1Rig overflow" style="width: 49.9%;">
+                                                            <div class="f1Let LengThLeft" style="width:auto;padding-left:9%">&nbsp;工号:&nbsp;</div>
+                                                            <div class="f1Let ghs">
+                                                                <input type="text" id="GH" name="name" value="" class="GH" onkeyup="this.value=this.value.replace(/\D/g,'')" maxlength="25" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- 右边  体检类别、车间  -->
+                                                <div class="" style="width:100%;">
+                                                    <div class="f1Let">
+                                                        <div class="f1Let LengThLeft">体检类别:&nbsp;</div>
+                                                        <div class="f1Let tjlb tjles">
+                                                            <!--去除 statSelect 类名 禁用点击-->
+                                                            <div class="selectedBox1  marLe3 lineB1 typeTj" id="TJLB" style="width:50%;border:none !important;background-color:#F0F0F0 !important;color:#afafaf" ">
+                                                                <div class="selected1" id="stateDefaul">
+                                                                    <span class="slectContent1" data-id="0" id="TJLBText"></span>
+                                                                    <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                                </div>
+                                                            </div>
+                                                            <div class="clear"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="f1Rig" style="width: 49.9%;">
+
+                                                        <div class="f1Let LengThLeft" style="width:auto;padding-left:9%;margin-left:-5px"><i class="reds">*  </i>车间:&nbsp;</div>
+
+                                                        <div class="f1Let tjlb cj">
+                                                            <div class="selectedBox1 statSelect marLe3  lineB1 carRoom" id="CJ" style="width:100%;border:none !important;">
+                                                                <div class="selected1">
+                                                                    <span class="slectContent1" data-id="0" id="CJText"></span>
+                                                                    <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clear"></div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="" style="width: 100%;margin-top:10px">
+                                                    <div class="f1Let" style="width: 49.9%;">
+                                                        <div class="f1Let LengThLeft" style="width:75px;margin-left:-5px"><i class="reds">*  </i>接害日期:&nbsp;</div>
+                                                        <div class="f1Let ghs">
+                                                            <input type="text" onclick="WdatePicker({ minDate:'1900-01-01',maxDate:'%y-%M-%d'})" readonly="true" id="JHRQ" class="" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- 清除浮动 -->
+                                                <div class="clear"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <!-- 添加有害因素/按钮-->
+                                    <div class="faluat mgBut10 Mg_10">
+                                        <div>
+                                            <span id="AddYHYS" class="bg-blue btn">添加有害因素</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 有害因素 -->
+                                    <div class="faluatFoot overflow" style="height:125px">
+                                        <div class="f1Let faluatFoot_left" style="text-align:right;width:80px">
+                                            <div>有害因素：</div>
+                                        </div>
+                                        <div class="f1Let faluatFoot_right" id="YHYSBox" style="width:92%;box-sizing:border-box;padding-bottom:7px">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--职业史-->
+                                <div class="commenBg ZYS">
+                                    <p class="titleCommen">二、职业史</p>
+                                    <div>
+                                        <!--添加职业史按钮-->
+                                        <span class="bg-blue btn zyBtn" style="width:120px;margin-left:0px">添加职业史</span>
+
+                                    </div>
+                                    <div class="mgTop10" style="width:100%">
+                                        <div class="HeaTable">
+                                            <table table-layout="table" style="border:1px solid #169BD4;width:100%;">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 6%">起始时间</th>
+                                                        <th style="width:6%">终止时间</th>
+                                                        <th style="width:17%">工作单位</th>
+                                                        <th style="width:6%">车间</th>
+                                                        <th style="width:6%">工种</th>
+                                                        <th style="width:17%">有害因素</th>
+                                                        <th style="width:11%">防护措施</th>
+                                                        <th style="width:5%">工龄</th>
+                                                        <th style="width: 9%;" class="JYTd tdNone" id="HeaderLastTd">操作</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+
+                                        <!-- 数据列表 -->
+                                        <div class="tableContent " id="tableContent">
+                                            <table table-layout="table" style="caption-side: top;" class="zyMainTable" id="ZyS">
+                                                <thead class="daBox ZyTable">
+                                                </thead>
+                                                <!--<thead class="daBox">
+
+                                                </thead>-->
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--病史-->
+                                <div class="commenBg BS">
+                                    <p class="titleCommen">三、病史</p>
+                                    <div class="bs mgBut10">
+                                        <!-- 第一行 -->
+                                        <div class="bsLin1Box">
+                                            <div class="bsLin1Box_item1 f1Let overflow" style="margin-left:-13px">
+                                                <div class="f1Let LengThLeft jmxbs">急慢性职业病史：</div>
+                                                <div class="f1Let">
+                                                    <div class="selectedBox1 statSelect marLe3" id="JBMC" style="width:99%;">
+                                                        <div class="selected1" id="stateDefaul">
+                                                            <span class="slectContent1" data-id="0" id="JBMCText"></span>
+                                                            <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                        </div>
+                                                    </div>
+                                                    <!--<div class="clear"></div>-->
+                                                </div>
+                                            </div>
+                                            <div class="bsLin1Box_item2 f1Let">
+                                                <div class="f1Let LengThLeft">诊断日期：</div>
+                                                <div class="f1Let zdDat">
+                                                    <input type="text" name="name" value="" onclick="WdatePicker({ minDate:'1900-01-01', maxDate: '%y-%M-%d' })" readonly="true" id="ZDRQ" class="" style="border:none" />
+                                                </div>
+                                            </div>
+                                            <div class="bsLin1Box_item3 f1Let">
+                                                <div class="f1Let LengThLeft">是否痊愈：</div>
+                                                <div class="f1Let SFQY">
+                                                    <label class="inBline32 padd30 QY">
+                                                        <span class="lcRadioFalse padd10 clickClass" name="ridos" data-value="1" data-text="是"></span>是
+                                                    </label>
+                                                    <label class="inBline32 ">
+                                                        <span class="lcRadioFalse padd10 clickClass" name="ridos" data-value="0" data-text="否"></span>否
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div class="bsLin1Box_item4 f1Let">
+                                                <div class="f1Let LengThLeft" style="margin-left:10px">诊断单位：</div>
+                                                <div class="f1Let zddw" style="width:73.7%;height:25px;line-height:25px;">
+
+                                                    <!--<input type="text" name="name" value="" id="ZDDW" class="zddw" maxlength="25" />-->
+                                                    <input type="text" name="name" value="" id="ZDDW" class="" maxlength="30" style="width:99.4%" />
+
+                                                </div>
+                                                <div class="clear"></div>
+                                            </div>
+
+                                            <div class="clear"></div>
+                                        </div>
+                                        <!-- 第二行 -->
+                                        <div class="faluatFoot overflow">
+                                            <div class="f1Let faluatFoot_left">
+                                                <div style="TEXT-ALIGN: right;white-space:nowrap">既往病史：</div>
+                                            </div>
+                                            <div class="f1Let faluatFoot_right">
+                                                <textarea id="JWS" maxlength="100"></textarea>
+                                                <div class="fontSum"><span class="numjwbs">0</span>/100</div>
+                                            </div>
+
+                                        </div>
+                                        <!-- 第三行 -->
+                                        <div class="faluatFoot overflow mgTop10">
+                                            <div class="f1Let faluatFoot_left">
+
+                                                <div style="TEXT-ALIGN: right;white-space:nowrap">其他病史：</div>
+                                            </div>
+                                            <div class="f1Let faluatFoot_right">
+                                                <textarea id="QT" maxlength="100"></textarea>
+                                                <div class="fontSum"><span class="numqtbs">0</span>/100</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--月经史-->
+                                <div class="commenBg YJS">
+                                    <p class="titleCommen">四、月经史</p>
+                                    <div class="yjsBox" style="margin-left:-9px">
+                                        <div class="yjs_item1 overflow">
+                                            <div class="f1Let LengThLeft">初潮年龄：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <!--onkeyup="this.value=this.value.replace(/\D/g,'')"-->
+                                                    <input type="text" name="name" value="" id="CCNL" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">岁</div>
+                                        </div>
+
+                                        <div class="yjs_item2 overflow">
+                                            <div class="f1Let LengThLeft">经期天数：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="JQ" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">天</div>
+                                        </div>
+
+                                        <div class="yjs_item3 overflow">
+                                            <div class="f1Let LengThLeft">月经周期：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="ZQ" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">天</div>
+                                        </div>
+
+                                        <div class="yjs_item4 overflow">
+                                            <div class="f1Let LengThLeft">停经年龄：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="TJNL" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">岁</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--生育史-->
+                                <div class="commenBg SYS">
+                                    <p class="titleCommen">五、生育史</p>
+                                    <div class="sysBox" style="margin-left:-9px">
+                                        <div class="sy_item1">
+                                            <div class="overflow">
+                                                <div class="f1Let LengThLeft">现有子女：</div>
+                                                <div class="f1Let">
+                                                    <div class="autoWidth">
+                                                        <input type="text" name="name" value="" id="XYZN" class="" maxlength="2" />
+                                                    </div>
+
+                                                </div>
+                                                <div class="f1Let lin32">人</div>
+                                            </div>
+                                            <div class="overflow mgTop10">
+                                                <div class="f1Let LengThLeft">异常胎次：</div>
+                                                <div class="f1Let">
+                                                    <div class="autoWidth">
+                                                        <input type="text" name="name" value="" id="YCTC" class="" maxlength="2" />
+                                                    </div>
+                                                </div>
+                                                <div class="f1Let lin32">人</div>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="sy_item2 overflow">
+                                            <div class="f1Let LengThLeft">流产次数：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="LCCS" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">次</div>
+                                        </div>
+
+                                        <div class="sy_item3 overflow">
+                                            <div class="f1Let LengThLeft">早产次数：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="ZCCS" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">次</div>
+                                        </div>
+
+                                        <div class="sy_item4 overflow">
+                                            <div class="f1Let LengThLeft">死产次数：</div>
+                                            <div class="f1Let">
+                                                <div class="autoWidth">
+                                                    <input type="text" name="name" value="" id="SCCS" class="" maxlength="2" />
+                                                </div>
+                                            </div>
+                                            <div class="f1Let lin32">次</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--戒酒史-->
+                                <div class="commenBg JJS">
+                                    <p class="titleCommen">六、烟酒史</p>
+                                    <!-- 吸烟频率 -->
+                                    <div class="jjsBox">
+                                        <div class="jjs_item1 overflow">
+                                            <div class="f1Let LengThLeft">吸烟频率：</div>
+                                            <div class="f1Let smokeTimeTitle">
+                                                <label class="inBline32 padd30">
+                                                    <span class="lcRadioFalse padd10" name="ridos" data-value="4" data-text="现在每天吸"></span>现在每天吸
+                                                </label>
+                                                <label class="inBline32 padd30">
+                                                    <span class="lcRadioFalse padd10" name="ridos" data-value="5" data-text="现在吸，但不是每天吸"></span>现在吸，但不是每天吸
+                                                </label>
+                                                <label class="inBline32 padd30">
+                                                    <span class="lcRadioFalse padd10" name="ridos" data-value="6" data-text="过去吸，现在不吸"></span>过去吸，现在不吸
+                                                </label>
+                                                <label class="inBline32 padd30">
+                                                    <span class="lcRadioFalse padd10" name="ridos" data-value="7" data-text="从不吸"></span>从不吸
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                        <div class="jjs_item2 overflow let20px">
+                                            <div class="f1Let LengThLeft">日吸烟数：</div>
+                                            <div class="f1Let">
+
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" id="XYSL" value="" class="jjs_lineBInput smokeTimeinput" maxlength="3" />
+                                                </div>
+                                                <div class="f1Let lin32">支/天</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="jjs_item2 overflow let20px">
+                                            <div class="f1Let LengThLeft">烟龄：</div>
+                                            <div class="f1Let">
+
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" id="XYNL" class="jjs_lineBInput smokeTimeinput" maxlength="2" />
+                                                </div>
+                                                <div class="f1Let lin32">年</div>
+                                                <!-- 增加月份 20240627 hjt -->
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" id="XYYS" class="jjs_lineBInput smokeTimeinput" maxlength="2" />
+                                                </div>
+                                                <div class="f1Let lin32">月</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <!-- 饮酒频率 -->
+                                    <div class="jjsBox">
+                                        <div class="jjs_item1 overflow">
+                                            <div class="f1Let LengThLeft">饮酒频率：</div>
+                                            <div class="f1Let drinkTimeTitle">
+                                                <label class="inBline32 padd30"><span class="lcRadioFalse padd10" name="ridos" data-value="0" data-text="不饮酒"></span>不饮酒</label>
+                                                <label class="inBline32 padd30"><span class="lcRadioFalse padd10 margin3" name="ridos" data-value="1" data-text="偶尔饮"></span>偶尔饮</label>
+                                                <label class="inBline32 padd30"><span class="lcRadioFalse padd10 margin3" name="ridos" data-value="2" data-text="经常饮"></span>经常饮</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="jjs_item2 overflow let20px">
+                                            <div class="f1Let LengThLeft">日饮酒量：</div>
+                                            <div class="f1Let">
+
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" id="YJSL" class="jjs_lineBInput drinkTimeinput" maxlength="4" />
+                                                </div>
+                                                <div class="f1Let lin32">ml/日</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="jjs_item2 overflow let20px">
+                                            <div class="f1Let LengThLeft" style="margin-left:-3px">酒龄：</div>
+                                            <div class="f1Let">
+
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" id="YJSJ" class="jjs_lineBInput drinkTimeinput" maxlength="2" />
+                                                </div>
+                                                <div class="f1Let lin32">年</div>
+                                                <!-- 增加月份 huangl 20240627 -->
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" id="YJYF" class="jjs_lineBInput smokeTimeinput" maxlength="2" />
+                                                </div>
+                                                <div class="f1Let lin32">月</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 底部按钮 -->
+                                <div class="footBtnListBox" style="margin-bottom:20px">
+                                    <div class="footBtnList">
+                                        <span class="bg-blue btn BaseInfoSaveBtn">保存</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- 症状 -->
+                            <div class="zzTarBar hide">
+                                <!-- 症状标题 -->
+                                <div>
+                                    <p class="zhz">症状</p>
+                                    <p class="zhson">(症状程度：偶有以"±",较轻以"+",明显以"++",严重以"+++"表示.)</p>
+                                </div>
+                                <!-- 表格区域 -->
+                                <div>
+                                    <div class="HeaTable">
+                                        <!--<table table-layout="table" style="border:1px solid #169BD4">
+                                            <thead>
+                                                <tr>
+                                                    <td style="width: 3%">序号</td>
+                                                    <td style="width: 12%">项目</td>
+                                                    <td style="width:10%">症状</td>
+                                                    <td style="width:6%">出现时间</td>
+
+                                                    <td style="width: 3%">序号</td>
+                                                    <td style="width: 12%">项目</td>
+                                                    <td style="width:10%">症状</td>
+                                                    <td style="width:6%">出现时间</td>
+
+                                                    <td style="width: 3%">序号</td>
+                                                    <td style="width: 12%">项目</td>
+                                                    <td style="width:10%">症状</td>
+                                                    <td style="width:6%">出现时间</td>
+                                                </tr>
+                                            </thead>
+                                        </table>-->
+                                    </div>
+
+                                    <!-- 数据列表 -->
+                                    <div class="tableContent">
+                                        <table table-layout="table" style="caption-side: top;" class="zyMainTable zzTable">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 4%">序号</th>
+                                                    <th style="width: 12%">项目</th>
+                                                    <th style="width:10%">症状</th>
+                                                    <th style="width:6%">出现时间</th>
+
+                                                    <th style="width: 4%">序号</th>
+                                                    <th style="width: 12%">项目</th>
+                                                    <th style="width:10%">症状</th>
+                                                    <th style="width:6%">出现时间</th>
+
+                                                    <th style="width: 4%">序号</th>
+                                                    <th style="width: 12%">项目</th>
+                                                    <th style="width:10%">症状</th>
+                                                    <th style="width:6%;border-right:1px solid #169BD4">出现时间</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="daBox" id="tableContentZZ">
+
+                                                <!--<tr>
+
+                                                                                    <td style="width: 3%">1</td>
+                                                                                    <td style="width: 12%" class="text-left">心电图、彩超、血压</td>
+                                                                                    <td style="width:10%" class="text-left DongZZSelect" data-id="0">
+                                                                                        <span class="f1Let">发热/头疼/呕吐-</span>
+                                                                                        <img src="Image/xiala.png" class="fRig setL" />
+                                                                                    </td>
+                                                                                    <td style="width:6%">2021/4.30</td>
+
+
+                                                                                    <td style="width: 3%">1</td>
+                                                                                    <td style="width: 12%" class="text-left">心电图、彩超、血压</td>
+                                                                                    <td style="width:10%" class="text-left DongZZSelect" data-id="1">
+                                                                                        <span class="f1Let"></span>
+                                                                                        <img src="Image/xiala.png" class="fRig setL" />
+                                                                                    </td>
+                                                                                    <td style="width:6%">2021/4.30</td>
+
+                                                <td style="width: 3%">1</td>
+                                                <td style="width: 12%" class="text-left">心电图、彩超、血压</td>
+                                                <td style="width:10%" class="text-left DongZZSelect" data-id="1">
+                                                    <span class="f1Let"></span>
+                                                    <img src="Image/xiala.png" class="fRig setL" />
+                                                </td>
+                                                <td style="width:6%">2021/4.30</td>
+                                                                                        <td style="width: 3%">1</td>
+                                                                                        <td style="width: 12%" class="text-left">心电图、彩超、血压</td>
+                                                                                        <td style="width:10%" class="text-left DongZZSelect" data-id="1">
+                                                                                            <span class="f1Let"></span>
+                                                                                            <img src="Image/xiala.png" class="fRig setL" />
+                                                                                        </td>
+                                                                                        <td style="width:6%">2021/4.30</td>
+
+                                                                                    <td style="width: 3%">1</td>
+                                                                                    <td style="width: 12%" class="text-left">心电图、彩超、血压</td>
+                                                                                    <td style="width:10%" class="text-left DongZZSelect" data-id="2">
+                                                                                        <span class="f1Let"></span>
+                                                                                        <img src="Image/xiala.png" class="fRig setL" />
+                                                                                    </td>
+                                                                                    <td style="width:6%">2021/4.30</td>
+                                                                                </tr>-->
+
+
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- 症状描述区域 -->
+
+                                <div>
+                                    <div class="titleCommen1 overflow">
+                                        <div class="f1Let" style="margin-right:10px">症状描述</div>
+                                        <div class="f1Let">
+                                            <span class="bg-blue btn MakeDesc">生成描述</span>
+                                        </div>
+                                    </div>
+                                    <div class="zzTarter" style="width:100%;height:145px">
+                                        <!--onkeyup="value = value.slice(0,200)"-->
+                                        <textarea id="ZZDesc" style="box-sizing:border-box;padding:10px;"></textarea>
+                                        <textarea id="ZZDesc2" style="box-sizing:border-box;padding:10px;display:none;"></textarea>
+                                        <div class="fontSum"><span class="">0</span>/1000</div>
+                                    </div>
+                                </div>
+
+                                <div class="overflow" style="padding-top:20px">
+
+                                    <div class="fRig overflow" style="margin-left:20px;">
+                                        <div class="f1Let LengThLeft">检查时间：</div>
+                                        <div class="f1Let">
+                                            <input type="text" name="name" value="" class="lineBInput1" onclick="WdatePicker({minDate:'1900-01-01',maxDate:'%y-%M-%d'})" readonly="true" id="JCRQ" />
+                                        </div>
+                                    </div>
+
+                                    <div class="fRig">
+                                        <div class="f1Let LengThLeft jmxbs">检查医生：</div>
+                                        <div class="f1Let">
+                                            <div class="selectedBox1 statSelect marLe3" id="JCYS">
+                                                <div class="selected1">
+                                                    <span id="JCYSText" class="slectContent1" data-id="0"></span>
+                                                    <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                </div>
+
+                                            </div>
+                                            <div class="clear"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 底部按钮 -->
+                                <div class="footBtnListBox" style="margin-bottom:20px">
+                                    <div class="footBtnList">
+                                        <span class="bg-blue btn ZZInfoSaveBtn">保存</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 职业评价 -->
+                            <div class="zypjTarBar hide">
+                                <div class="zhyJbox">
+                                    <!-- 左边 -->
+                                    <div class="flet zhyJItemLeft">
+                                        <!-- 检查结果 -->
+                                        <div>
+                                            <p class="titleCommen fontS17">检查结果</p>
+                                            <div class="jcjgResult" id="jcjgResult">
+
+                                                <div id="InspectionResults1" style="display:block;font-size:14px;font-family:microsoft yahei;line-height:25px"></div>
+                                                <textarea name="asd" onkeyup="TextAreaKeyUp()" class="jcTear tartTExt" id="InspectionResults2" style="display:none;font-size:14px;font-family:microsoft yahei;line-height:25px"></textarea>
+
+                                                <textarea id="InspectionResults3" style="display:none;"></textarea>
+
+                                            </div>
+                                        </div>
+                                        <!-- 提醒诊断 -->
+                                        <div style="">
+                                            <p class="titleCommen fontS17">提醒诊断</p>
+                                            <div class="TXZDResult" style="padding-left:3px;box-sizing:border-box">
+                                                <div id="digRemind" class="tartTExt"></div>
+                                            </div>
+                                        </div>
+                                        <!-- 评价医生 -->
+                                        <div class="" style="margin-top:20px">
+                                            <div class="f1Let LengThLeft">评价医生：</div>
+                                            <div class="f1Let">
+                                                <div class="selectedBox1 statSelect marLe3" id="PJYS" style="width:98%">
+                                                    <div class="selected1">
+                                                        <span id="PJYSText" class="slectContent1" data-id="0"></span>
+                                                        <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                    </div>
+
+                                                </div>
+                                                <div class="clear"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 右边 -->
+                                    <div class="fRig zhyJItemRight">
+                                        <div class="overflow">
+                                            <div class="flet">
+                                                <p class="titleCommen fontS17">诊断建议：（双击编辑）</p>
+                                            </div>
+                                            <div class="fRig btnn">
+                                                <span class="bg-blue btn PLSC">批量删除</span>
+                                                <span class="bg-blue btn TBSX">同步顺序</span>
+                                                <span class="bg-blue btn CFZD">拆分诊断</span>
+                                                <span class="bg-blue btn HBZD">合并诊断</span>
+                                                <span class="bg-blue btn TJZD">添加诊断</span>
+                                            </div>
+                                        </div>
+                                        <!-- 表格部分 -->
+                                        <div>
+                                            <div class="zdjyResult" id="zdjyResult">
+                                                <div class="tableContent " id="tableContent" style="height:100%;">
+                                                    <div class="HeaTable">
+                                                        <table table-layout="table" style="border:1px solid #169BD4">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th style="width:5%">
+                                                                        <label><span class="lcCheckBoxFalse selfChecbtnAll" name="checkbox" data-id="0"></span></label>
+                                                                    </th>
+                                                                    <th style="width:5%">序号</th>
+                                                                    <th style="width:22%">诊断</th>
+                                                                    <th style="width:58%">建议</th>
+                                                                    <th style="width:7%">操作</th>
+                                                                </tr>
+                                                            </thead>
+                                                        </table>
+                                                    </div>
+
+                                                    <!-- 数据列表 -->
+                                                    <div class="tableContent zdjyTableList" id="ZDJYTableContent" style="overflow-y:auto;overflow-x:hidden;background-color:white;">
+                                                        <table table-layout="table" style="caption-side: top;font-size:14px;line-height:25px;font-family: microsoft yahei" class="zyMainTable">
+                                                            <tbody class="daBox lisCheckBox">
+                                                                <tr>
+                                                                    <td style="width:5%">
+                                                                        <label><span class="lcCheckBoxFalse allCh" name="checkbox" data-id="1"></span></label>
+                                                                    </td>
+                                                                    <td style="width:5%">1</td>
+                                                                    <td style="width:22%" class="text-left">诊断</td>
+                                                                    <td style="width:60%" class="text-left"><p class="ss1">2222222222222</p></td>
+                                                                    <td style="width:65px" class="fiveTd">
+                                                                        <div style="z-index: 1; position: static;">
+                                                                            <img src="Image/huiMoreIcon.png" class="hover moreIcon" alt="">
+                                                                            <div class="operaBtnBox" style="display: none;">
+                                                                                <p class="zhiding"><img src="Image/zhidingIcon.png" alt="">置顶</p>
+                                                                                <p class="shangyi"><img src="Image/lvTopIcon.png" alt="">上移</p>
+                                                                                <p class="xiayi"><img src="Image/lvXiaIcon.png" alt="">下移</p>
+                                                                                <p class="zhidi"><img src="Image/lvZhidiIcon.png" alt="">置尾</p>
+                                                                                <p class="yidong"><img src="Image/lvXiaIcon.png" alt="">移到...</p>
+                                                                                <p class="delDig"><img src="Image/hongDeleteIcon.png" alt="">删除</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 诊断结论/处理建议 -->
+                                        <div class="overflow" style="">
+                                            <div class="flet zCitem1">
+                                                <div class="overflow">
+                                                    <p class="titleCommen fontS17 flet" style="display:inline-block;">诊断结论</p>
+
+                                                    <span class="bg-blue btn flet" style="margin:10px 0px 0px 5px;" id="XZJL">选择结论</span>
+
+                                                    <span class="bg-blue btn flet" style="margin:10px 0px 0px 5px;" id="MakeMBJB">生成诊断结论</span>
+
+                                                </div>
+                                                <div class="zdResult">
+                                                    <textarea id="DiagnosisConclusion" class="tartTExt"></textarea>
+
+                                                    <textarea id="DiagnosisConclusion2" class="tartTExt" style="display:none;"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="fRig zCitem2">
+                                                <div class="overflow">
+                                                    <!-- <p class="faluat mgBut10 Mg_10">处理建议</p>-->
+                                                    <!-- 2024年6月28日  dengsp-->
+                                                    <span class="bg-blue btn flet" style="margin:10px 0px 0px 5px;" id="AddTJJY">添加建议</span>
+                                                    <!-- <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#YHModal')" /></span>-->
+                                                    <!--<div class="f1Let faluatFoot_right" id="HandlingOpinions" style="width:98%;box-sizing:border-box;padding-bottom:29px"></div>-->
+                                                </div>
+                                                <div class="zdResult">
+                                                    <textarea id="HandlingOpinions" class="tartTExt"></textarea>
+
+                                                    <textarea id="HandlingOpinions2" class="tartTExt" style="display:none;"></textarea>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="mgTop20">
+                                            <div class="f1Let LengThLeft">评价日期：</div>
+                                            <div class="f1Let">
+                                                <input type="text" name="name" value="" class="lineBInput" onclick="WdatePicker()" readonly="true" id="PJSJ" style="width:150px;" />
+                                            </div>
+
+                                            <div class="f1Let">
+                                                <span class="bg-blue btn" id="SavePJ" style="margin-left:50px">评价完成</span>
+                                                <span class="bg-blue btn" id="QXPJ">取消评价</span>
+                                                <span class="bg-blue btn BGYL">报告预览</span>
+
+                                            </div>
+
+                                            <!-- 汇总医生//hurm 20250829 -->
+                                            <div class="" style="margin-top:20px">
+                                                <div class="f1Let LengThLeft">汇总医生：</div>
+                                                <div class="f1Let">
+                                                    <div class="selectedBox1 statSelect marLe3" id="HZYS" style="width:40%">
+                                                        <div class="selected1">
+                                                            <span id="HZYSText" class="slectContent1" data-id="0"></span>
+                                                            <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="clear"></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                    <!-- 清楚浮动 -->
+                                    <div class="clear"></div>
+                                </div>
+                            </div>
+                            <!-- 复查 -->
+                            <div class="fcTarBar hide">
+                                <div class="BoxContent overflow">
+                                    <!-- 体检项目 -->
+                                    <div class="BoxContent_left">
+                                        <p class="titleCommen fontS17">体检项目:</p>
+                                        <div class="contentSeach">
+                                            <div class="pad20">
+                                                <div class="seachB overflow">
+                                                    <div class="flet">
+                                                        <input type="text" class="TJXMSearch" placeholder="请输入项目名称\\拼音简码\\五笔简码" style="width:96%;line-height:32px;height:32px;" onkeyup="TJXMSearch(this)" />
+                                                    </div>
+                                                    <div class="fRig">
+                                                        <img src="Image/searchIcon.png" />
+                                                    </div>
+                                                </div>
+                                                <ul class="conAutp tjDatalist">
+                                                    <!--<li>是否</li>
+                                                    <li>多个</li>
+                                                    <li>的规划</li>
+                                                    <li>的法国队</li>
+                                                    <li>嘀咕嘀咕嘀咕</li>
+                                                    <li>的活动规划</li>
+                                                    <li>很多很多</li>
+                                                    <li>打个电话</li>
+                                                    <li>poodle</li>-->
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 添加删除 -->
+                                    <div class="BoxContent_center">
+                                        <div style="width:75%;margin:200px auto">
+                                            <div class="btn bg-blue c1">添加 >></div>
+                                            <div class="btn bg-blue c2">删除 <<</div>
+                                        </div>
+                                    </div>
+                                    <!-- 复查项目 -->
+                                    <div class="BoxContent_right">
+                                        <p class="titleCommen fontS17">复查项目:</p>
+                                        <div class="contentSeach">
+                                            <div class="pad20">
+                                                <div>
+                                                    <div></div>
+                                                    <div></div>
+                                                </div>
+                                                <ul class="conAutp fcDatalist" style="height:327px">
+                                                    <!--<li>淘宝</li>
+                                                    <li>买团呢</li>
+                                                    <li>沙滩</li>
+                                                    <li>风水</li>
+                                                    <li>期间阿三</li>
+                                                    <li>阿三</li>
+                                                    <li>所发生的</li>
+                                                    <li>手动阀手动阀</li>-->
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <!-- 复查日期/建议复查医生 -->
+                                        <div class="overflow mgTop10">
+                                            <div class="mgTop10 f1Let">
+                                                <div class="f1Let LengThLeft" style="width:100px;">建议复查日期：</div>
+                                                <div class="f1Let">
+                                                    <input type="text" name="name" value="" class="lineBInput" onclick="WdatePicker()" id="FCRQ" style="width:150px;" />
+                                                    <!--<input type="text" name="name" value="" class="lineBInput" onclick="WdatePicker()" readonly="true" id="PJSJ" style="width:150px;" />-->
+
+                                                </div>
+                                                <!--2024年10月15日 readonly="true" 去掉这个 dengsp 允许编辑-->
+                                            </div>
+
+                                            <div class="fRig overflow fcj mgTop10">
+                                                <div class="f1Let LengThLeft1">建议复查医生：</div>
+                                                <div class="f1Let">
+                                                    <div class="selectedBox1 statSelect marLe3 f1Let" id="FCYS" style="width:50%;height:32px">
+                                                        <div class="selected1">
+                                                            <span id="FCYSText" class="slectContent1" data-id="0"></span>
+                                                            <img src="Image/oneMore.png" class="bg1" alt="" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="clear"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 注意事项 -->
+                                <p class="titleCommen">注意事项:</p>
+                                <div class="treart1Box">
+                                    <div class="treart1">
+                                        <textarea id="ZYSX"></textarea>
+                                        <div class="fontSum"><span class="">0</span>/100</div>
+                                    </div>
+                                </div>
+                                <!-- 复查建议 -->
+                                <p class="titleCommen">复查建议:</p>
+                                <div class="treart1Box">
+                                    <div class="treart1">
+                                        <textarea id="FCJY"></textarea>
+                                        <div class="fontSum"><span class="">0</span>/100</div>
+                                    </div>
+                                </div>
+                                <!-- 底部按钮 -->
+                                <div class="footBtnListBox" style="margin-top:10px;margin-bottom:20px">
+                                    <div class="footBtnList">
+                                        <span class="bg-blue btn SaveFC" style="margin-right:10px;">保存</span>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 诊断证明书 -->
+                            <div class="zdzmsTarBar hide">
+                                <div class="contentBox">
+                                    <div>
+                                        <p class="titleCommen">文件号:</p>
+                                        <div>
+                                            <input type="text" id="WJH" name="name" maxlength="50" value="" class="cBwid80 inpWid" />
+                                        </div>
+                                        <p class="titleCommen">职业接触史:</p>
+                                        <div>
+                                            <div class="treart">
+                                                <textarea id="ZYJCS"></textarea>
+                                                <textarea id="ZYJCS2" style="display:none;"></textarea>
+                                                <div class="fontSum"><span class="zyjcsNum">0</span>/100</div>
+                                            </div>
+                                        </div>
+                                        <p class="titleCommen">临床表现:</p>
+                                        <div>
+                                            <div class="treart">
+                                                <textarea id="LCBX"></textarea>
+                                                <textarea id="LCBX2" style="display:none;"></textarea>
+                                                <div class="fontSum"><span class="lcbxNum">0</span>/100</div>
+                                            </div>
+                                        </div>
+                                        <p class="titleCommen">实验检查结果:</p>
+                                        <div>
+                                            <div class="treart">
+                                                <textarea id="XYSJCJG"></textarea>
+                                                <textarea id="XYSJCJG2" style="display:none;"></textarea>
+                                                <div class="fontSum"><span class="syjcjgNum">0</span>/100</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 实验检查结果:增加、删除    -->
+                                        <div class="overflow">
+                                            <div class="titleCommen">诊断依据:</div>
+                                            <div class="lisDataBox" id="lisDataBox">
+                                                <div class="seAdd">
+                                                    <div class="seAdd_left DongSelect statSelect" id="ZDYJ1">
+                                                        <span class="slectContent1" data-id="0" id="ZDYJ1Text"></span>
+                                                        <img class="bg1 bg1_s" style="margin-top:6px;margin-right:10px;width:20px" alt="" src="Image/oneMore.png">
+                                                    </div>
+                                                </div>
+                                                <div class="seAdd ">
+                                                    <div class="seAdd_left DongSelect statSelect" id="ZDYJ2">
+                                                        <span class="slectContent1" data-id="0" id="ZDYJ2Text"></span>
+                                                        <img class="bg1 bg1_s" style="margin-top:6px;margin-right:10px;width:20px" alt="" src="Image/oneMore.png">
+                                                    </div>
+                                                </div>
+                                                <div class="seAdd">
+                                                    <div class="seAdd_left DongSelect statSelect" id="ZDYJ3">
+                                                        <span class="slectContent1" data-id="0" id="ZDYJ3Text"></span>
+                                                        <img class="bg1 bg1_s" style="margin-top:6px;margin-right:10px;width:20px" alt="" src="Image/oneMore.png">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- 底部按钮 -->
+                                        <div class="footBtnListBox" style="margin-top:10px;margin-bottom:20px">
+                                            <div class="footBtnList">
+                                                <span class="bg-blue btn ZDZMSInfoSaveBtn" style="margin-right:10px;">保存</span>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--人员列表Modal-->
+    <div class="indexModalBox hide" id="peopleList">
+        <div class="modal"></div>
+        <div class="peopleListBox">
+            <div class="listHeader">
+                <span class="font-bold f14">颜色标识</span>
+                <span style="border:1px solid #ededed;">未检</span>
+                <span style="background-color:#64C864">在检</span>
+                <span style="background-color:#FF96FF">待评价</span>
+                <span style="background-color:#FF6464">已评价</span>
+                <img src="Image/people_left_1.png" alt="" class="hover hidePeopleLisBtn" onclick="hidePersonList(this)" />
+            </div>
+            <!--<div class="chushenStatus" id="showState">
+                <p class="mb-5">
+                    <img src="Image/lvCircle.png" alt="" />初审已开启
+                </p>
+                <p>
+                    <img src="Image/huiCircle.png" alt="" />初审已关闭
+                </p>
+            </div>-->
+            <!--        搜索Box-->
+            <div class="listSearchBox">
+                <div class="overflow mb-15">
+                    <div class="dateBox mr20 overflow fl">
+                        <span class="inputLable fl">体检时间</span>
+                        <div class="dateInput fl">
+                            <input type="text" onclick="var TJRQEnd=$dp.$('TJRQEnd');WdatePicker({onpicked:function(){TJRQEnd.click();},maxDate:'#F{$dp.$D(\'TJRQEnd\')}'})" readonly="true" id="TJRQBegin" />
+                            <img src="Image/xiala.png" alt="" />
+                        </div>
+                        <div style="font-size: 20px!important;" class="fl">-</div>
+                        <div class="dateInput fl">
+                            <input type="text" onclick="WdatePicker({minDate:'#F{$dp.$D(\'TJRQBegin\')}'})" readonly="true" id="TJRQEnd" />
+                            <img src="Image/xiala.png" class="bg1" alt="" />
+                        </div>
+                    </div>
+                    <div class="inputBox fl">
+                        <span class="inputLable fl">姓名</span>
+                        <input type="text" id="SearchXM">
+                    </div>
+                </div>
+                <div class="overflow mb-15">
+                    <div class="dateBox mr20 overflow fl">
+
+                        <span class="inputLable fl">单位名称</span>
+                        <div class="selectedBox" id="divUnit">
+                            <div class="selected">
+                                <span id="DWBH" class="slectContent" data-id="0">全部</span>
+                                <img src="Image/xiala.png" class="bg1" alt="" />
+                            </div>
+                            <ul class="ulSelectBox" id="dwListBox">
+                                <li><input type="text" id="txtSearchDW" onkeyup="SearchDWKeyUp()" onkeydown="SearchDWKeyDown()"></li>
+                                <li><a href="javascript:;" data-id="0">全部</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="typeBox mr20 overflow fl">
+                        <span class="inputLable fl">状态</span>
+                        <div class="selectedBox">
+                            <div class="selected" id="stateDefaul">
+                                <span class="slectContent" data-id="-1" id="SUMOVER">全部</span>
+                                <img src="Image/xiala.png" class="bg1" alt="" />
+                            </div>
+                            <ul class="ulSelectBox" id="StatusOption">
+                                <li><a href="javascript:;" data-id="-1">全部</a></li>
+                                <li><a href="javascript:;" data-id="0">未检</a></li>
+                                <li><a href="javascript:;" data-id="2">在检</a></li>
+                                <li><a href="javascript:;" data-id="3">待评价</a></li>
+                                <li><a href="javascript:;" data-id="1">已评价</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="fl seachBtn bg-blue btn" onclick="SearchPersonList()">查询</div>
+                </div>
+                <!--<p class="c-FF0000 mb-15" id="pWorkload">工作量：</p>-->
+            </div>
+            <!--        表格Box-->
+            <div class="listTableBox">
+                <div class="tableHeader">
+                    <table>
+                        <tr class="bg-blue">
+                            <td class="oneTd">序号</td>
+                            <td class="twoTd">登记流水号</td>
+                            <td class="threeTd">姓名</td>
+                            <td class="fourTd">性别</td>
+                            <td class="fiveTd">体检次数</td>
+                            <td class="sixTd">体检编号</td>
+                            <!--<td class=""  style="width:140px"><div>单位</div></td>-->
+                            <td class="" style="width:150px">单位</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tableContent">
+                    <table id="personListTable"></table>
+                </div>
+
+                <!-- 分页 -->
+                <div class="pageFileBox hide">
+                    <div class="tableItemNum fl" style="margin-right:10px;" id="reportCount">120条</div>
+                    <div class="overflow fl" style="margin-right:10px;">
+                        <span class="fl" style="margin-right:4px;">每页显示</span>
+                        <div class="selectedBox fl" data-relevance="ChangePageSize">
+                            <div class="selected" data-direction="top">
+                                <span class="slectContent" data-id="50">50</span>
+                                <img src="Image/xiala.png" class="bg1" alt="" />
+                            </div>
+                            <ul class="ulSelectBox">
+                                <li><a href="javascript:;" data-id="0">全部</a></li>
+                                <li><a href="javascript:;" data-id="50">50</a></li>
+                                <li><a href="javascript:;" data-id="100">100</a></li>
+                                <li><a href="javascript:;" data-id="200">200</a></li>
+                                <li><a href="javascript:;" data-id="300">300</a></li>
+                                <li><a href="javascript:;" data-id="400">400</a></li>
+                                <li><a href="javascript:;" data-id="500">500</a></li>
+                            </ul>
+                        </div>
+                        <span class="fl" style="margin-left:4px;">条</span>
+                    </div>
+                    <div class="pageBox" data-pageFun="pageClick" data-allPage="0" id="PageIndexDiv">
+                        <i data-page="prev" data-revelation="prevPage">上一页</i>
+                        <div class="pageFile fl overflow" id="PageNum">
+                            <span class="active" data-page="1">1</span>
+                            <span data-index="2">2</span>
+                            <span data-index="3">3</span>
+                            <span data-index="4">4</span>
+                            <span data-index="5">5</span>
+                            <span data-index="6">6</span>
+                            <span data-index="7">7</span>
+                            <span data-index="8">8</span>
+                            <span data-index="9">9</span>
+                            <span data-index="10">10</span>
+                            <i style="border-color:#fff;" class="noPage">..</i>
+                            <span data-index="15" class="endPage">15</span>
+                        </div>
+                        <i data-page="next" data-revelation="prevPage">下一页</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 公用下拉弹窗 -->
+    <div id="SelectModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title touB"></span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#SelectModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox">
+                <div class="YFBoxContentTable">
+                    <div class="YFBoxContent padAll20">
+                        <div class="seaS">
+                            <div class="seaS_left flet">
+                                <input type="text" name="name" value="" class="SearchStr" onkeyup="searchThisList(this)" SearchType="" />
+                            </div>
+                            <div class="seaS_right fRig Search"><img src="Image/searchIcon.png" /></div>
+                        </div>
+
+                        <div class="tableHeader">
+                            <table>
+                                <tr class="bg-blue">
+                                    <td style="width:10%"></td>
+                                    <td class="text-left titleSelect">名称</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tableContent" id="SelectModalModalTable">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <!--<td class="wid10"><label><span class="lcRadioFalse" name="checkbox" data-id="01" data-text=""></span></label></td>
+                                        <td class="text-left">12154</td>-->
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot">
+                        <span class="bg-blue btn borderRcolor SelectSaveYHYSBtn" id="" style="margin-right:10px;">确定</span>
+                        <span class="bg-blue btn borderRcolor" id="SaveYHYSBtnReset">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 症状的下拉框 -->
+    <div id="ZZModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title"></span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#ZZModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox">
+                <div class="YFBoxContentTable">
+                    <div class="YFBoxContent padAll20">
+                        <div class="seaS">
+                            <div class="seaS_left flet"><input type="text" name="name" value="" /></div>
+                            <div class="seaS_right fRig"><img src="Image/searchIcon.png" /></div>
+                        </div>
+
+                        <div class="tableHeaderss">
+                            <table>
+                                <tr class="bg-blue">
+                                    <td style="width:10%"><label><span class="lcCheckBoxFalse selfChecbtnAll1" name="checkbox" data-text=""></span></label></td>
+                                    <td class="text-left">症状</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tableContent" id="ZZModalTable">
+                            <table class="lisCheckBoxZZ">
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">12154</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">22222</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记4444444流水号</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记流557887水号</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登787788记流水号</td>
+                                </tr>
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot">
+                        <span class="bg-blue btn borderRcolor SaveZZBtn" id="" style="margin-right:10px;">确定</span>
+                        <span class="bg-blue btn borderRcolor" onclick="lc.closeModal('#ZZModal')">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 公共删除弹窗 -->
+    <div id="RemoveModal" class="hide YFModal">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">提示</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#RemoveModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:0 auto;margin-top:40px;height:32px;line-height:32px;">
+                    <div class="commselConBox">
+                        <div class="commselCon">
+                            <div style="width:100%;height:60px;text-align:center;line-height:50px;">
+                                确定是否删除？
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foo btnSelect">
+                        <div class="buttonFoot1">
+                            <span class="bg-blue btn borderRcolor " id="surBtnRemo" style="margin-right:10px">确定</span>
+                            <span class="bg-blue btn borderRcolor" id="reset" onclick="lc.closeModal('#RemoveModal')">取消</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- 历次结论对比 -->
+    <div id="LCDNModal" class="hide LCDNModal">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">历次结论对比</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#LCDNModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:15px auto;width:96%;">
+                    <div class="commselConBox">
+                        <div class="tableContent " id="tableContent" style="overflow-x:hidden">
+                            <div class="HeaTable" id="LCJLDBHeadTab" style="width:870px;overflow-x:hidden;overflow-y:hidden">
+                                <table table-layout="table" style="border:1px solid #169BD4;table-layout:fixed">
+                                    <colgroup id="LCJLDBHeadTab_colgroup">
+                                        <col width="200" />
+                                    </colgroup>
+                                    <thead>
+                                        <!--<tr>
+                                                <th style="width:16%">体检次数</th>
+                                                <th style="width:28%">检查结果</th>
+                                                <th style="width:28%">诊断结论</th>
+                                                <th style="width:28%">处理意见</th>
+                                            </tr>-->
+                                    </thead>
+                                </table>
+                            </div>
+
+                            <!-- 数据列表 -->
+                            <div class="tableContent liciModaltabel" id="LCJLDBTab" style="height:290px">
+                                <!--<table table-layout="table" style="caption-side: top;" class="zyMainTable">
+                                    <thead class="daBox">
+                                        <tr>
+                                            <td style="width: 16%" class="text-left">检查项目</td>
+                                            <td style="width: 28%" class="text-left">第3次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第2次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第1次体检 2020-01-01</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 16%" class="text-left">检查项目</td>
+                                            <td style="width: 28%" class="text-left">第3次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第2次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第1次体检 2020-01-01</td>
+                                        </tr>
+                                    </thead>
+                                </table>-->
+
+                                <table table-layout="table" style="caption-side: top;table-layout:fixed" class="zyMainTable">
+                                    <colgroup id="LCJLDBTab_colgroup">
+                                        <col width="200" />
+                                    </colgroup>
+                                    <thead class="daBox">
+                                        <!--<tr>
+                                            <td style="width: 16%" class="text-left">检查项目</td>
+                                            <td style="width: 28%" class="text-left">第3次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第2次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第1次体检 2020-01-01</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 16%" class="text-left">检查项目</td>
+                                            <td style="width: 28%" class="text-left">第3次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第2次体检 2020-01-01</td>
+                                            <td style="width: 28%" class="text-left">第1次体检 2020-01-01</td>
+                                        </tr>-->
+                                    </thead>
+                                </table>
+                            </div>
+                            <!-- 自定义滚动条 -->
+                            <div style="overflow-x:auto;overflow-y:hidden;width:870px;height:15px;" id="scrollDivBox">
+                                <div style="width:0px;height:15px;" id="scrollDiv"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- 明细结果 -->
+    <div id="MXJGModal" class="hide MXJGModal">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">明细结果</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#MXJGModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:10px auto;width:98%;">
+                    <div class="overflow">
+                        <!-- 左边点击列表 -->
+                        <div class="flet itemLeft">
+                            <div class="liBox">
+                                <ul class="ulClick">
+                                    <!--<li class="lihover"><span class="flet">身高、体重0</span><img src="Image/xiala.png" class="fRig" /></li>
+                                    <li><span class="flet">身高、体重1</span><img src="Image/xiala.png" class="fRig" /></li>
+                                    <li><span class="flet">身高、体重2</span><img src="Image/xiala.png" class="fRig" /></li>
+                                    <li><span class="flet">身高、体重3</span><img src="Image/xiala.png" class="fRig" /></li>
+                                    <li><span class="flet">身高、体重4</span><img src="Image/xiala.png" class="fRig" /></li>-->
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 右边表格 -->
+                        <div class="flet itemRight">
+                            <div class="tableContent">
+
+                                <!--检验-->
+                                <div class="JYList"></div>
+
+                                <!--一般-->
+                                <div class="YBList"></div>
+
+                                <!--功能(检验 情况1)-->
+                                <div class="GNModel">
+
+                                    <!--<p class="tit">检查部位：</p>
+                                    <div>
+                                        <input type="text" name="name" value="" class="checkBw"/>
+                                    </div>
+                                    <p class="tit">检查所见：</p>
+                                    <div>
+                                        <textarea style="resize:none" class="checkSeen"></textarea>
+                                    </div>-->
+                                </div>
+
+                                <!--功能(检验 情况2)-->
+                                <div class="GNList"></div>
+
+                                <!-- 数据列表 -->
+                                <!--<div class="HeaTable">
+                                    <table table-layout="table" style="border:1px solid #169BD4">
+                                        <thead>
+                                            <tr>
+                                                <td style="width:20%">体检明细项目</td>
+                                                <td style="width:28%">结果</td>
+                                                <td style="width:8%">单位</td>
+                                                <td style="width:8%">参考值</td>
+                                                <td style="width:8%">提示</td>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+
+                                <div class="tableContent mxjgModaltabel" id="tableContent">
+                                    <table table-layout="table" style="caption-side: top;" class="zyMainTable">
+                                        <thead class="daBox">
+                                            <tr>
+                                                <td style="width: 20%" class="text-left">心率</td>
+                                                <td style="width: 28%" class="text-left">骨质疏松，不完全有啥吩咐使得开发商的</td>
+                                                <td style="width: 8%">次/分</td>
+                                                <td style="width: 8%" class="text-left">33-100</td>
+                                                <td style="width: 8%" class="text-left">sgfdsg</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width: 20%" class="text-left">心率</td>
+                                                <td style="width: 28%" class="text-left">骨质疏松，不完全有啥吩咐使得开发商的</td>
+                                                <td style="width: 8%">次/分</td>
+                                                <td style="width: 8%" class="text-left">33-100</td>
+                                                <td style="width: 8%" class="text-left">sgfdsgsgs</td>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>-->
+
+                                <div class="resultBox">
+                                    <!--<p class="Hei">未见异常</p>-->
+                                    <div class="Hei">未见异常</div>
+                                </div>
+
+                                <div class="overflow foItem">
+                                    <div class="flet foItem1"><span>检查医生：</span><span>管理员</span></div>
+                                    <div class="flet foItem2"><span>检查日期：</span><span>2021-03-19</span></div>
+                                    <div class="fRig foItem3"><span>操作员：</span><span>管理员</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--【1894】20231011 CJS 阅片-->
+                        <div id="yuepian">
+                            <div class="modalHeader">
+                                图片预览
+                                <img src="../../PhyExaManagement/OverallReview/Image/close.png" class="fr hover" data-hideId="yuepian" alt="" />
+                            </div>
+                            <div class="imgBox"></div>
+                        </div>
+                        <div id="yuepianImgBox" data-imgindex="0">
+                            <div class="imgDiv">
+                                <img src="../../PhyExaManagement/OverallReview/Image/toCloseIcon.png" style="position:fixed;top:0px;right:20px;width:60px;" class="hover toCloseBtn" alt="" />
+                                <div class="rotateImg">
+                                    <img src="../../PhyExaManagement/OverallReview/Image/bg_progressFail.png" class="rotateChildImg" alt="" />
+                                </div>
+                                <div class="btnImgBox text-c bg-fff">
+                                    <img src="../../PhyExaManagement/OverallReview/Image/toLeftIcon.png" class="hover toLeftBtn" alt="" />
+                                    <img src="../../PhyExaManagement/OverallReview/Image/rotateRightIcon.png" class="rotateBtn hover" alt="" />
+                                    <img src="../../PhyExaManagement/OverallReview/Image/torightIcon.png" class="hover toRightBtn" alt="" />
+                                    <img src="../../PhyExaManagement/OverallReview/Image/toCloseIcon.png" class="hover toCloseBtn" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                        <!--【1894】20231011 CJS 阅片 End-->
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- 未检项目 -->
+    <div id="WCModal" class="hide LCDNModal">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">未检项目</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#WCModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:10px;width:982px;">
+                    <div class="commselConBox">
+                        <div class="tableContent " id="tableContent">
+                            <!-- 数据列表 -->
+                            <div class="tableContent liciModaltabel" id="WJXMTable">
+                                <table table-layout="table" style="caption-side: top;width:430px !important" class="zyMainTable">
+                                    <thead class="daBox">
+                                        <!--<tr>
+                                            <td style="width: 50%" class="text-left">检查项目</td>
+                                            <td style="width: 50%" class="text-left">第3次体检 2020-01-01</td>
+                                        </tr>-->
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 基本信息模块  -->
+    <!-- 添加有害因素弹窗/基本信息 -->
+    <div id="YHModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title ZYYHYS">添加1有害因素</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#YHModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox">
+                <div class="YFBoxContentTable">
+                    <div class="YFBoxContent padAll20">
+                        <div class="seaS">
+                            <div class="seaS_left flet">
+                                <input type="text" class="YHYSSearchStr" onkeyup="searchThisList(this)" SearchType="" name="name" value="" />
+                            </div>
+                            <div class="seaS_right fRig"><img src="Image/searchIcon.png" /></div>
+                        </div>
+
+                        <div class="tableHeader">
+                            <table>
+                                <tr class="bg-blue">
+                                    <td style="width:10%">
+                                        <label>
+                                            <!--<span class="lcCheckBoxFalse" id="selectAll" name="checkbox" data-HC="01" data-text=""></span>-->
+                                        </label>
+                                    </td>
+                                    <td class="text-left">有害因素</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tableContent" id="YHYSModalTable">
+                            <table id="">
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">12154</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">22222</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记4444444流水号</td>
+                                </tr>
+
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot">
+                        <span class="bg-blue btn borderRcolor" id="SaveYHYSBtn" style="margin-right:10px;">确定</span>
+                        <span class="bg-blue btn borderRcolor" onclick="lc.closeModal('#YHModal')">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 添加汇总医生  //hurm 20251009-->
+    <div id="HZYSModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title ZYHZYS">添加汇总医生</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#HZYSModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox">
+                <div class="YFBoxContentTable">
+                    <div class="YFBoxContent padAll20">
+                        <div class="seaS">
+                            <div class="seaS_left flet">
+                                <input type="text" class="HZYSSearchStr" onkeyup="searchThisList(this)" SearchType="" name="name" value="" />
+                            </div>
+                            <div class="seaS_right fRig"><img src="Image/searchIcon.png" /></div>
+                        </div>
+
+                        <div class="tableHeader">
+                            <table>
+                                <tr class="bg-blue">
+                                    <td style="width:10%">
+                                        <label>
+                                            <!--<span class="lcCheckBoxFalse" id="selectAll" name="checkbox" data-HC="01" data-text=""></span>-->
+                                        </label>
+                                    </td>
+                                    <td class="text-left">汇总医生</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tableContent" id="HZYSModalTable">
+                            <table id="">
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">12154</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">22222</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记4444444流水号</td>
+                                </tr>
+
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot">
+                        <span class="bg-blue btn borderRcolor" id="SaveHZYSBtn" style="margin-right:10px;">确定</span>
+                        <span class="bg-blue btn borderRcolor" onclick="lc.closeModal('#YHModal')">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--//2024年7月1日 dengsp-->
+    <div id="JYModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title ZYJY">添加建议</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#JYModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="JYBox">
+                <div class="JYBoxContentTable">
+                    <div class="JYBoxContent padAll20">
+                        <div class="seaS">
+                            <div class="seaS_left flet">
+                                <input type="text" class="TJJYSearchStr" id="TJJYSearchStr" onkeyup="searchThisList(this)" SearchType="" name="name" value="" />
+                            </div>
+                            <div class="seaS_right fRig"><img src="Image/searchIcon.png" /></div>
+                        </div>
+
+                        <div class="tableHeader">
+                            <table>
+                                <tr class="bg-blue">
+                                    <td style="width:10%">
+                                        <label>
+                                            <!--<span class="lcCheckBoxFalse" id="selectAll" name="checkbox" data-HC="01" data-text=""></span>-->
+                                        </label>
+                                    </td>
+                                    <td class="text-left">建议</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tableContent" id="TJJYModalTable">
+                            <table id="">
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">12154</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">22222</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记4444444流水号</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登记流557887水号</td>
+                                </tr>
+                                <tr>
+                                    <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                    <td class="text-left">登787788记流水号</td>
+                                </tr>
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot" style="width:150%">
+                        <span class="bg-blue btn borderRcolor" id="AddJy" onclick="AddJy()" style="margin-right:10px;margin-left:2px;">添加建议</span>
+                        <span class="bg-blue btn borderRcolor" id="SaveTJJYBtn" style="margin-right:10px;">确定</span>
+                        <!--2025年3月6日 dengsp-->
+                        <span class="bg-blue btn borderRcolor" id="DelectTJJYBtn" style="margin-right:10px;">删除</span>
+                        <span class="bg-blue btn borderRcolor" onclick="lc.closeModal('#JYModal')">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 添加职业史/编辑  弹窗/职业史 -->
+    <div id="ZYModal" class="hide">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">添加职业史</span>
+                <span class="close closeZYS_modal" style="float:right"><img src="Image/close.png" style="margin-top:13px" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox overflow">
+
+                <div style="height:440px;width:51%;float:left" class="fLet">
+                    <div class="yhysInputBox">
+
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11"><span class="red">*</span>有害因素：</div>
+                            <div class="f1Let">
+                                <div class="selectedBoxSeach" id="" style="width:230px;height:32px;margin-left:4px;border-color:#ccc;">
+                                    <input type="text" name="name" value="" id="ZYSYHYS" disabled style="border:none;width:95%;height:30px;line-height:28px" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11"><span class="red">*</span>起始时间：</div>
+                            <div class="f1Let">
+                                <input type="text" class="tjyhysModalInput startDate" maxlength="25" id="startDate" onclick="WdatePicker({ dateFmt: 'yyyy-MM-dd', minDate: '1900-01-01', maxDate: '%y-%M-{%d-1}}', onpicked: function (dp) { pickFun(dp) } })" />
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11"><span class="red">*</span>终止时间：</div>
+                            <div class="f1Let">
+                                <!--增加onblur事件回车触发计算 guojunjie at 20240731-->
+                                <input type="text" class="tjyhysModalInput endDate" maxlength="25" id="endDate" onclick="WdatePicker({ dateFmt: 'yyyy-MM-dd',minDate: '#F{$dp.$D(\'startDate\',{d:+1})}',maxDate:'%y-%M-{%d}', onpicked: function (dp) { pickFun(dp) }})" onblur="pickFun()" />
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">工作单位：</div>
+                            <div class="f1Let">
+                                <input type="text" name="name" value="" class="tjyhysModalInput workPlace" maxlength="30" />
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">防护措施：</div>
+                            <div class="f1Let">
+                                <div class="selectedBox" id="" style="width:230px;margin-left:4px">
+                                    <div class="selected">
+                                        <span id="ZYSFHCS" class="slectContent fhcs" data-id="0"></span>
+                                        <img src="Image/xiala.png" class="bg1" alt="" />
+                                    </div>
+                                    <div class="ulSelectBox" style="overflow: hidden;">
+                                        <input type="text" class="defal" onkeyup="SearchZYSFHCS(this)" id="txtSearchFHCS" style="width:100%">
+                                        <ul class="" id="ZYSFHCSUL" style="height:160px;width:100%;overflow-x:hidden;overflow-y:auto">
+                                        </ul>
+                                    </div>
+                                    <!--原-->
+                                    <!--<ul class="ulSelectBox" id="ZYSFHCSUL" style="height:100px;overflow-x:hidden;overflow-y:hidden">
+                                         <li><input type="text" class="defal" onkeyup="SearchZYSFHCS(this)" id="txtSearchFHCS"></li>
+                                        </ul>
+                                    -->
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">车间：</div>
+                            <div class="f1Let cjClick">
+                                <div class="selectedBox" style="width:230px;margin-left:4px">
+                                    <div class="selected">
+                                        <span id="ZYSCJ" class="slectContent workshop" data-id="0"></span>
+                                        <img src="Image/xiala.png" class="bg1" alt="" />
+                                    </div>
+                                    <!--原-->
+                                    <!--<ul class="ulSelectBox" id="ZYSCJUL" style="height:150px">
+                                            <li><input type="text" class="defal" onkeyup="SearchZYSCJ(this)" id="txtSearchCJ"></li>
+                                        </ul>
+                                    -->
+                                    <div class="ulSelectBox" style="overflow: hidden;">
+                                        <input type="text" class="defal" onkeyup="SearchZYSCJ(this)" id="txtSearchCJ">
+                                        <ul class="" id="ZYSCJUL" style="height:150px;width:100%;overflow-x:hidden;overflow-y:auto">
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow mgBut10">
+                            <div class="f1Let LengThLeft11">工种：</div>
+                            <div class="f1Let gzClick">
+                                <div class="selectedBox" id="" style="width:230px;margin-left:4px">
+                                    <div class="selected">
+                                        <span id="ZYSGZ" class="slectContent workType" data-id="0"></span>
+                                        <img src="Image/xiala.png" class="bg1" alt="" />
+                                    </div>
+                                    <!-- 原 -->
+                                    <!--<ul class="ulSelectBox" id="ZYSGZUL" style="height:115px">
+                                            <li><input type="text" class="defal" onkeyup="SearchZYSGZ(this)" id="txtSearchGZ"></li>
+                                        </ul>-->
+                                    <div class="ulSelectBox" style="overflow: hidden;">
+                                        <input type="text" class="defal" onkeyup="SearchZYSGZ(this)" id="txtSearchGZ">
+                                        <ul class="" id="ZYSGZUL" style="height:76px;width:100%;overflow-x:hidden;overflow-y:auto">
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="overflow mgBut10">
+                            <div class="f1Let LengThLeft11">工龄：</div>
+                            <div class="f1Let">
+
+                                <input type="text" name="name" value="" class="lineBInput workeYears dad" disabled style="width:95px;background-color:#F0F0F0" />
+
+                                <span class="linH32">年</span>
+                                <input type="text" name="name" value="" class="lineBInput workeMomse dad" disabled style="width:95px;background-color:#F0F0F0" />
+
+                                <span class="linH32">月</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fLet" style="width:46.5%;float:left;">
+
+                    <div class="modalContent" style="width:95%;position:relative;right:20px;">
+
+                        <div class="YFBox" style="width:100%">
+                            <div class="YFBoxContentTable" style="width:100%">
+                                <div class="padAll20 fLet" style="width:100%;">
+                                    <div class="seaS">
+                                        <div class="seaS_left flet">
+                                            <input type="text" name="name" value="" class="YHYSSearchStr" onkeyup="SearchZYSYHYS(this)" SearchType="" style="height:30px;line-height:30px" onblur="seachModalYHYS_blur(this)" onfocus="seachModalYHYS_focus(this)" />
+                                            <p class="placeholderSeach">请输入有害因素名称检索</p>
+                                        </div>
+                                        <div class="seaS_right fRig YHYSSearch"><img src="Image/searchIcon.png" /></div>
+                                    </div>
+
+                                    <div class="tableHeader">
+                                        <table>
+                                            <tr class="bg-blue">
+                                                <td style="width:10%">
+                                                    <label>
+                                                        <!--<span class="lcCheckBoxFalse" id="selectAll" name="checkbox" data-HC="01" data-text=""></span>-->
+                                                    </label>
+                                                </td>
+                                                <td class="text-left">有害因素</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="tableContent1" id="ZYSYHYSTable" style="height:280px;overflow-x:hidden;overflow-y:auto">
+                                        <table id="">
+                                            <tr>
+                                                <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                                <td class="text-left">12154</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="wid10"><label><span class="lcCheckBoxFalse" name="checkbox" data-HC="01" data-text=""></span></label></td>
+                                                <td class="text-left">12154</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="fLet">
+
+                                </div>
+                            </div>
+                            <!--<div class="foo">
+                                <div class="buttonFoot">
+                                    <span class="bg-blue btn borderRcolor" id="SaveZYSYHYSBtn" style="margin-right:10px;">确定</span>
+                                    <span class="bg-blue btn borderRcolor" id="SaveZYSYHYSBtnReset">取消</span>
+                                </div>
+                            </div>-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="">
+                <div class="buttonFoot" style="margin-top:-50px">
+                    <span class="bg-blue btn borderRcolor" id="SaveZYS">确定</span>
+                    <span class="bg-blue btn borderRcolor closeZYS_modal" style="margin-top:2px">取消</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ~~~~~~~~~~~~职业评价模块 -->
+    <!--添加诊断建议-->
+    <div id="addDiagnos" class=" hide">
+        <div class="overflow">
+            <div class="fl overflow">
+                <p class="font-bold mb-10">
+                    体检科室
+                </p>
+                <div class="detailLeft" id="InitAddDiagUiKsDiv">
+                    <div class="active">
+                        <span>身高、体重、血压</span>
+                        <img src="Image/whiteRightIcon.png" alt="" />
+                    </div>
+                    <div>
+                        <span>身高、体重、血压</span>
+                        <img src="Image/huiRgihtIcon.png" alt="" />
+                    </div>
+                    <div>
+                        <span>身高、体重、血压</span>
+                        <img src="Image/huiRgihtIcon.png" alt="" />
+                    </div>
+                    <div>
+                        <span>身高、体重、血压</span>
+                        <img src="Image/huiRgihtIcon.png" alt="" />
+                    </div>
+                </div>
+            </div>
+            <!--增加诊断建议中间-->
+            <div class="resultTableBox centerTableBox fl">
+                <p class="font-bold mb-10">
+                    可选诊断信息（双击选择诊断）
+                </p>
+                <div class="seachInputBox">
+                    <input type="text" onkeyup="SearchDiag(this)" id="addDiagSearch" />
+                    <img src="Image/searchIcon.png" class="hover" alt="" />
+                </div>
+                <div class="tableHeader">
+                    <table>
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tableContent">
+                    <table id="InitAddDiagUiDiagTable">
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+            <!--可选诊断信息（双击选择诊断）-->
+            <div class="resultTableBox rightTableBox fl">
+                <p class="font-bold mb-10">
+                    可选诊断信息（双击可删除诊断）
+                </p>
+                <div class="tableHeader">
+                    <table>
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tableContent">
+                    <table id="WaitAddTable">
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="oneTd">
+                                科室
+                            </td>
+                            <td class="twoTd">
+                                编号
+                            </td>
+                            <td>
+                                主要诊断
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="botBtnBox text-c">
+            <span class="btn deterMineBtn bg-blue mr20">确认</span>
+            <!--<span class="btn  cancleBtn bg-blue" onclick="lc.closeModal('#addDiagnos')">取消</span>-->
+            <span class="btn  cancleBtn bg-blue" onclick="hideAddSuggest()">取消</span>
+        </div>
+    </div>
+    <!-- 选择结论弹窗 -->
+    <div id="xzjlBox" class="hide" style="position:absolute;top:0px;width:900px;height:500px;background-color:white;">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">选择结论</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#xzjlBox')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="">
+                <div class="">
+                    <div class="padAll15 overflow">
+                        <!-- 左边 -->
+                        <div class="flet chooseUl1">
+                            <div class="liBoxResult">
+                                <!--<div class="topSeach">
+                                    <input type="text" name="name" value="" />
+                                    <img src="Image/searchIcon.png" />
+                                </div>-->
+                                <ul class="ulClickResult ulClickResultLeft">
+                                    <li data-id="1" style="overflow:hidden">
+                                        <span style="float:left;">职业禁忌证</span>
+                                        <img src="./Image/xialaRight.png" style="float:right;margin:10px 25px 0px 0px" />
+                                    </li>
+                                    <li data-id="2" style="overflow:hidden">
+                                        <span style="float: left;">疑似职业病</span>
+                                        <img src="./Image/xialaRight.png" style="float: right; margin: 10px 25px 0px 0px
+" />
+                                    </li>
+                                    <li data-id="3" class="FC">
+                                        <span>复查</span>
+
+                                    </li>
+                                    <li data-id="4" class="QTYC"><span>其他疾病或异常</span></li>
+                                    <li data-id="5"><span>未见异常</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 中间 -->
+                        <div class="flet chooseUl2">
+                            <div class="liBoxResult">
+                                <div class="topSeach" style="height:27px">
+                                    <input type="text" name="name" value="" class="Search" onkeyup="searchmbjb(this)" />
+                                    <img src="Image/searchIcon.png" />
+                                </div>
+                                <ul class="ulClickResult ulClickResultCenter" style="margin-left:6px;">
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 按钮 -->
+                        <div class="flet chooseUl3">
+                            <div class="btnCent">
+                                <div class="btn bg-blue ad1 Add">添加 >></div>
+                                <div class="btn bg-blue Delete"><< 删除</div>
+                            </div>
+                        </div>
+                        <!-- 右边 -->
+                        <div class="flet chooseUl4 ">
+                            <div class="liBoxResult">
+                                <ul class="ulClickResult ulClickResultRight">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="foo">
+                    <div class="buttonFoot" style="margin-top:-20px;">
+                        <span class="bg-blue btn borderRcolor " id="SaveXZJLBtn" style="margin-right:10px;">确定</span>
+                        <span class="bg-blue btn borderRcolor" onclick="lc.closeModal('#xzjlBox')">取消</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--提醒诊断弹窗-->
+    <div id="remindDiagnos" class="hide" data-close="closeRemind">
+        <div class="modalHeader">
+            提醒诊断
+            <img src="Image/close.png" class="fr hover" />
+        </div>
+        <div class="chatCon" id="RemindList">
+        </div>
+        <div class="chatInput">
+            <input type="text" class="fl" id="txtRemindMessage" />
+            <span class="lh30 fl" style="color: blue">@&nbsp&nbsp</span>
+            <div class="radioSelectBox fl" style="width: 100px" id="TXDoctorDropdown">
+                <div class="selected" data-direction="top">
+                    <span class="slectContent" data-id="" id="spAuditDoc">-不选择-</span>
+                    <img src="Image/xiala.png" class="bg1" alt="" />
+                </div>
+                <ul class="ulSelectBox" style="bottom: 50px; border-top-color: rgb(136, 146, 153); border-bottom-color: currentColor; border-top-width: 1px; border-bottom-width: 0px; border-top-style: solid; border-bottom-style: none; display: block;">
+                    <li><input id="txtSearchDoc" type="text"></li>
+                    <li><a href="javascript:;" data-id="111111"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>测试</span></a></li>
+                    <li><a href="javascript:;" data-id="123"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>初审</span></a></li>
+                    <li><a href="javascript:;" data-id="2222"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>打发放到</span></a></li>
+                    <li><a href="javascript:;" data-id="2307"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>李医生</span></a></li>
+                    <li><a href="javascript:;" data-id="2308"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>张丽昆</span></a></li>
+                    <li><a href="javascript:;" data-id="2309"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>赵小波</span></a></li>
+                    <li><a href="javascript:;" data-id="2310"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>孙惠芬</span></a></li>
+                    <li><a href="javascript:;" data-id="2311"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>陈晓</span></a></li>
+                    <li><a href="javascript:;" data-id="234"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>复审</span></a></li>
+                    <li><a href="javascript:;" data-id="2501"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>李全部</span></a></li>
+                    <li><a href="javascript:;" data-id="2601"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>李提醒</span></a></li>
+                    <li><a href="javascript:;" data-id="2701"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>李跟踪</span></a></li>
+                    <li><a href="javascript:;" data-id="999999"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>管理员</span></a></li>
+                    <li><a href="javascript:;" data-id="cs"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>测试</span></a></li>
+                    <li><a href="javascript:;" data-id="cs1"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>测试1</span></a></li>
+                    <li><a href="javascript:;" data-id="dj1"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>赵一般</span></a></li>
+                    <li><a href="javascript:;" data-id="dj2"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>黄内科</span></a></li>
+                    <li><a href="javascript:;" data-id="dj3"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>陈外科</span></a></li>
+                    <li><a href="javascript:;" data-id="dj4"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>翟彩女</span></a></li>
+                    <li><a href="javascript:;" data-id="dj42"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>黄彩男</span></a></li>
+                    <li><a href="javascript:;" data-id="dj5"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>谢耳</span></a></li>
+                    <li><a href="javascript:;" data-id="dj6"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>周燕</span></a></li>
+                    <li><a href="javascript:;" data-id="ff"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>打发</span></a></li>
+                    <li><a href="javascript:;" data-id="jj"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>ff</span></a></li>
+                    <li><a href="javascript:;" data-id="ljz"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>李机</span></a></li>
+                    <li><a href="javascript:;" data-id="NK"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>周内科</span></a></li>
+                    <li><a href="javascript:;" data-id="shangs"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>张三</span></a></li>
+                    <li><a href="javascript:;" data-id="WK"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>赵外科</span></a></li>
+                    <li><a href="javascript:;" data-id="zc"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>飞飞</span></a></li>
+                    <li><a href="javascript:;" data-id="zs"><img class="selRadioFalse" alt="" src="Image/radioFalseIcon.png"><span>历次</span></a></li>
+                </ul>
+            </div>
+            <span class="fasongBtn fl" id="Fason">发送</span>
+        </div>
+    </div>
+
+    <!--右下角-->
+    <div id="rightBot" class="hide">
+        <div class="modalHeader">
+            提醒诊断
+            <img src="Image/close.png" class="fr hover" alt="" onclick="closeRightBot()" />
+        </div>
+        <div class="chatBox"></div>
+    </div>
+
+    <!-- 体检登记历史记录（多个体检次数的列表） -->
+    <div id="TJHistory" style="display:none;">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">体检登记历史记录</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#TJHistory')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:15px auto;width:96%;">
+                    <div class="commselConBox">
+                        <div class="tableContent " id="tableContent">
+                            <div class="HeaTable">
+                                <table table-layout="table" style="border:1px solid #169BD4">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:12%">登记编号</th>
+                                            <th style="width:8%">体检编号</th>
+                                            <th style="width:8%">体检次数</th>
+                                            <th style="width:10%">姓名</th>
+                                            <th style="width:6%">性别</th>
+                                            <th style="width:11%">体检日期</th>
+                                            <th style="width:11%">总检日期</th>
+                                            <th style="width:8%">总检状态</th>
+                                            <th style="width:21%">身份证号</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
+                            <!-- 数据列表 -->
+                            <div class="tableContent liciModaltabel" id="">
+                                <table table-layout="table" style="caption-side: top;" class="zyMainTable">
+                                    <thead class="daBox">
+                                        <tr>
+                                            <td style="width: 10%" class="text-left">登记编号</td>
+                                            <td style="width: 10%" class="text-left">体检编号</td>
+                                            <td style="width: 8%" class="text-left">体检次数</td>
+                                            <td style="width: 10%" class="text-left">姓名</td>
+                                            <td style="width: 8%" class="text-left">性别</td>
+                                            <td style="width: 10%" class="text-left">体检日期</td>
+                                            <td style="width: 10%" class="text-left">总检日期</td>
+                                            <td style="width: 10%" class="text-left">总检状态</td>
+                                            <td style="width: 14%" class="text-left">身份证号</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 10%" class="text-left">登记编号</td>
+                                            <td style="width: 10%" class="text-left">体检编号</td>
+                                            <td style="width: 8%" class="text-left">体检次数</td>
+                                            <td style="width: 10%" class="text-left">姓名</td>
+                                            <td style="width: 8%" class="text-left">性别</td>
+                                            <td style="width: 10%" class="text-left">体检日期</td>
+                                            <td style="width: 10%" class="text-left">总检日期</td>
+                                            <td style="width: 10%" class="text-left">总检状态</td>
+                                            <td style="width: 14%" class="text-left">身份证号</td>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 退出弹窗 -->
+    <div id="OutModal" class="hide OutModal">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">提示</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#OutModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:0 auto;margin-top:40px;">
+                    <div class="commselConBox">
+                        <div class="commselCon" style="width:240px;margin-top:10px;">
+                            <div style="width:100%;height:60px;text-align:center;line-height:30px;" class="remoText">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foo btnSelect">
+                        <div class="buttonFoot1" style="margin-top:30px;width:195px">
+                            <span class="bg-blue btn borderRcolor " id="surBtnOut" style="margin-right:10px">保存</span>
+                            <span class="bg-blue btn borderRcolor" id="cancelOut">不保存</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 重新生成目标疾病确认弹窗 -->
+    <div id="SureMakeMBJB" class="hide SureMakeMBJB">
+        <div class="modalHeader">
+            <div style="width:100%">
+                <span class="title">提示</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeModal('#SureMakeMBJB')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+            <div class="YFBox">
+                <div style="margin:0 auto;margin-top:30px;">
+                    <div class="commselConBox">
+                        <div class="commselCon" style="width:240px;margin-top:10px;">
+                            <div style="width:100%;height:60px;text-align:center;" class="remoText">
+                                生成目标疾病后将清空原来的用户目标疾病、诊断结论和处理意见，确定生成目标疾病？
+                            </div>
+                        </div>
+                    </div>
+                    <div class="foo btnSelect">
+                        <div class="buttonFoot1" style="margin-top:30px;width:195px">
+                            <span class="bg-blue btn borderRcolor " id="Sure" style="margin-right:10px">生成</span>
+                            <span class="bg-blue btn borderRcolor" id="Cancel">不生成</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加建议 huangl 20241029 -->
+    <div id="AddJYModal" class="hide">
+        <div class="noModalHeader">
+            <div style="width:100%">
+                <span class="title">添加建议</span>
+                <span class="close" style="float:right"><img src="Image/close.png" style="margin-top:13px" onclick="lc.closeNoModal('#AddJYModal')" /></span>
+            </div>
+        </div>
+        <div class="modalContent">
+
+            <div class="YFBox overflow">
+
+                <div style="height:280px;width:100%;" class="fLet">
+                    <div class="yhysInputBox">
+
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">编号：</div>
+                            <div class="f1Let">
+                                <input type="text" name="JYBH" id="JYBH" value="" class="jyModalInput" disabled="disabled" /> <!--去掉 workPlace 样式 liteng 20250226-->
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">内容：</div>
+                            <div class="f1Let">
+                                <input type="text" name="JYMC" id="JYMC" value="" class="jyModalInput" /><!--去掉 workPlace 样式 liteng 20250226-->
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">备注：</div>
+                            <div class="f1Let">
+                                <input type="text" name="JYBZ" id="JYBZ" value="" class="jyModalInput" /><!--去掉 workPlace 样式 liteng 20250226-->
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">修改人：</div>
+                            <div class="f1Let">
+                                <input type="text" name="ZHXGR" id="ZHXGR" value="" style="border-bottom:1px solid #ccc;" class="jyModalInput" disabled="disabled" /><!--去掉 workPlace 样式 liteng 20250226-->
+                            </div>
+                        </div>
+                        <div class="overflow mgBut101">
+                            <div class="f1Let LengThLeft11">修改日期：</div>
+                            <div class="f1Let">
+                                <input type="text" name="ZHXGRQ" id="ZHXGRQ" value="" style="border-bottom:1px solid #ccc;" class="jyModalInput" disabled="disabled" /><!--去掉 workPlace 样式 liteng 20250226-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="">
+                <div class="buttonFoot">
+                    <span class="bg-blue btn borderRcolor" id="SaveJY" onclick="SaveJY()">确定</span>
+                    <span class="bg-blue btn borderRcolor" style="margin-top:2px" onclick="lc.closeNoModal('#AddJYModal')">取消</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <input type="hidden" name="name" id="SFXY_check" value="" />
+    <input type="hidden" name="name" id="XYSL_check" value="" />
+    <input type="hidden" name="name" id="XYNL_check" value="" />
+    <input type="hidden" name="name" id="XYYS_check" value="" /><!-- 20240627 hjt -->
+
+    <input type="hidden" name="name" id="SFYJ_check" value="" />
+    <input type="hidden" name="name" id="YJSL_check" value="" />
+    <input type="hidden" name="name" id="YJSJ_check" value="" />
+    <input type="hidden" name="name" id="YJYF_check" value="" /><!--20240627 hjt-->
+
+    <input type="hidden" name="name" id="SFQY2" value="" />
+
+    <span id="searchDoctorFlag" class="hide">0</span>
+    <span id="searchFlag" class="hide">0</span>
+    <span id="searchCommonResultFlag" class="hide">0</span>
+    <span id="reviewAllFlag" class="hide">0</span>
+
+    <!--患者签名Modal windsurf syf 20260610-->
+    <div class="indexModalBox hide" id="evPatientSignModal">
+        <div class="modal"></div>
+        <div id="evPatientSignInner">
+            <div class="modalHeader">
+                <span>患者签名</span>
+                <img src="Image/close.png" class="fr hover" alt="" onclick="EVClosePatientSignModal()">
+            </div>
+            <div style="padding:15px;text-align:center;">
+                <p id="evPatientSignStatus" style="color:#169bd4;margin-bottom:10px;line-height:24px;">请点击&ldquo;开始签名&rdquo;启动签名设备</p>
+                <div id="evPatientSignPreviewBox">
+                    <img id="evPatientSignImage" src="" alt="签名预览" style="display:none;vertical-align:middle;">
+                    <span id="evPatientSignPlaceholder" style="color:#ccc;display:inline-block;line-height:178px;">签名预览区域</span>
+                </div>
+                <div>
+                    <span class="btn bg-blue" id="evPatientStartSignBtn" onclick="EVStartPatientSign()">开始签名</span>
+                    <span class="btn bg-blue hide" id="evPatientSignSaveBtn" onclick="EVDoSavePatientSign()">保存签名</span>
+                    <span class="btn" onclick="EVClosePatientSignModal()">关闭</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="Script/jquery.js"></script>
+    <script src="Script/inputSearch.js"></script>
+    <script src="Script/jquery.rotate.min.js"></script>
+    <script src="Script/My97DatePicker/WdatePicker.js" type="text/javascript"></script>
+    <script src="Script/selectChecked.js"></script>
+    <script src="Script/public.js"></script>
+    <script src="Script/AutoFillPreviousData.js"></script>
+    <script src="Script/sign.js"></script> <!--汉王签字板WebSocket客户端 windsurf syf 20260610-->
+    <script src="Script/ZYProjectMainEvaluate.js"></script>
+    <script src="Script/json.min.js"></script>
+</body>
+</html>
+<script>
+
+    $(function () {
+        var currHeight = document.documentElement.offsetHeight;
+        var currWidth = document.documentElement.clientWidth;  //屏幕宽  分辨率的宽度-21就是可见件宽度
+
+        //检查结果、检查结果文本框、诊断建议、诊断建议表格高度自适应
+        var ZDJY = $("#ZDJYTableContent");     //诊断建议高度
+        var JCJGWBK = $("#InspectionResults")  //检查结果文本框高度
+        var JCJGWBK_teare = $("#InspectionResults1")
+        var JCJGH = $("#jcjgResult")            //检查结果高度
+        var JCJGHTab = $("#zdjyResult")            //检查结果高度
+
+        JCJGH.css({ "height": (parseInt(currHeight) - 490) + "px" })
+        JCJGWBK.css({ "height": (parseInt(currHeight) - 490) + "px" })
+        JCJGWBK_teare.css({ "height": (parseInt(currHeight) - 650) + "px" })
+        ZDJY.css({ "height": (parseInt(currHeight) - 500) + "px" })
+        JCJGHTab.css({ "height": (parseInt(currHeight) - 468) + "px" })
+
+
+        //var ZDJY = document.getElementById("ZDJYTableContent");     //诊断建议高度
+        //var JCJGWBK = document.getElementById("InspectionResults")  //检查结果文本框高度
+        //var JCJGH = document.getElementById("jcjgResult")            //检查结果高度
+        //var JCJGHTab = document.getElementById("zdjyResult")            //检查结果高度
+        // alert(currWidth)
+        // alert(currHeight)
+
+        // 1280x768分辨率
+        if (currHeight < 625 && currWidth < 1260) {
+            $(".jbxxInputLin1").css({ "style": "width:30.55% !important" });
+            $(".glS_itex").attr("style", "width:40% !important");
+            $(".dws").attr("style", "width:83.6% !important");
+            $("#ZDDW").attr("style", "width:98.4% !important");
+            $(".ghs").attr("style", "width:70.6% !important");  //工号
+            $(".cj").attr("style", "width:70.6% !important"); //车间
+            $(".sgtzxy").attr("style", "width:630px !important")
+            $(".tjles").attr("style", "width:68.6% !important")
+            $(".lxfs").attr("style", "width:34.4% !important")
+
+            $(".zdDat").attr("style", "width:65% !important")
+            $(".zddw").attr("style", "width:70.9% !important;height:25px;line-height:25px;")
+            $(".QY").removeClass("padd30").addClass("padd101")//诊断日期
+            $(".ghs").attr("style", "width:73.6% !important")
+            $(".cj").attr("style", "width:73.6% !important")
+            //alert("1280x768分辨率")
+        }
+        //1351x606分辨率
+        else if (currHeight < 625 && currWidth < 1355) {
+            $(".jbxxInputLin1").attr("style", "width:30.55% !important");
+            $(".dws").attr("style", "width:83.6% !important");
+            $(".glS_itex").attr("style", "width:40% !important");
+            $("#ZDDW").attr("style", "width:98.4% !important");
+            $(".sgtzxy").attr("style", "width:630px !important")
+            $(".lxfs").attr("style", "width:34.4% !important")
+            $(".tjles").attr("style", "width:69.6% !important")
+            $(".zdDat").attr("style", "width:65% !important")
+            $(".zddw").attr("style", "width:72.1% !important;height:25px;line-height:25px;")
+            $(".QY").removeClass("padd30").addClass("padd101")//诊断日期
+            $(".ghs").attr("style", "width:73.6% !important")
+            $(".cj").attr("style", "width:72.6% !important")
+
+        }
+
+        //1280x800分辨率
+        else if (currHeight < 716 && currHeight > 625 && currWidth < 1260) {
+            $(".jbxxInputLin1").attr("style", "width:30.55% !important");
+            $(".dws").attr("style", "width:83.2% !important");
+            $(".glS_itex").attr("style", "width:40% !important");
+            $("#ZDDW").attr("style", "width:98.4% !important");
+            $(".sgtzxy").attr("style", "width:630px !important")
+            $(".lxfs").attr("style", "width:34.4% !important")
+
+            $(".zdDat").attr("style", "width:65% !important")
+            $(".zddw").attr("style", "width:70.9% !important;height:25px;line-height:25px;")
+            $(".QY").removeClass("padd30").addClass("padd101")//诊断日期
+            $(".ghs").attr("style", "width:73.6% !important")
+            $(".cj").attr("style", "width:73.6% !important")
+            //alert("1280x800分辨率")
+        }
+        //1280x960分辨率
+        else if (currHeight < 820 && currHeight > 716 && currWidth < 1260) {
+            $(".jbxxInputLin1").attr("style", "width:30.55% !important");
+            $(".dws").attr("style", "width:83.6% !important");
+            $(".glS_itex").attr("style", "width:40% !important");
+            $("#ZDDW").attr("style", "width:98.4% !important");
+            $(".sgtzxy").attr("style", "width:630px !important")
+            $(".lxfs").attr("style", "width:34.4% !important")
+            $(".ghs").attr("style", "width:73.6% !important")
+            $(".cj").attr("style", "width:73.6% !important")
+            $(".zdDat").attr("style", "width:65% !important")
+            $(".zddw").attr("style", "width:70.9% !important;height:25px;line-height:25px;")
+            $(".QY").removeClass("padd30").addClass("padd101")//诊断日期
+            //alert("1280x960分辨率")
+        }
+        //1280x1024分辨率
+        else if (currHeight < 882 && currHeight > 820 && currWidth < 1260) {
+            $(".jbxxInputLin1").attr("style", "width:30.55% !important");
+            $(".dws").attr("style", "width:83.6% !important");
+            $(".glS_itex").attr("style", "width:40% !important");
+            $("#ZDDW").attr("style", "width:98.4% !important");
+            $(".zdDat").attr("style", "width:65% !important")
+            $(".lxfs").attr("style", "width:34.4% !important")
+            $(".ghs").attr("style", "width:73.6% !important")
+            $(".cj").attr("style", "width:73.6% !important")
+
+            $(".zddw").attr("style", "width:70.9% !important;height:25px;line-height:25px;")
+            //alert("1280x1024分辨率")
+        }
+        //1440x900分辨率
+        else if (currHeight < 716 && currHeight > 625 && currWidth > 1418) {
+            // else if (currHeight > 625 && currWidth > 1418) {
+            $(".jbxxInputLin1").css({ "width": "29.55% !important" });
+            $(".jbxxInputLin2").css({ "width": "27% !important" });
+            $(".dws").attr("style", "width:83% !important");
+            $(".glS_itex").attr("style", "width:40% !important");
+            $("#ZDDW").attr("style", "width:99.5% !important");
+            $(".zddw").attr("style", "width:72% !important");
+            $(".ghs").attr("style", "width:74.7% !important");
+
+            //alert("1440x900分辨率")
+        }
+        //alert(currHeight)
+        //alert(currWidth)
+
+        keyCodeBackHistroy()
+
+    })
+
+
+
+
+    //手机号校验
+    function telcheck() {
+        var tel = document.getElementById('LXFS').value;
+        var re = /^1[3456789]\d{9}$/;
+        tel = tel.replace(/\s+/g, '').replace(/-/g, '');
+
+        if (tel == "") {
+            lc.layMsg('手机号码不能为空');
+            return
+        }
+
+        if (!re.test(tel)) {
+            lc.layMsg('手机号码格式不正确');
+        }
+    }
+    //既往病史和其他病史右下角数量字数
+
+    MaxLeng("#JWS", 100) //既往病史
+    MaxLeng("#QT", 100) //既往病史
+    MaxLeng("#ZYSX", 100) //注意事项
+    MaxLeng("#FCJY", 100) //复查建议
+    MaxLeng("#ZZDesc", 1000) //症状描述
+    MaxLeng("#ZZDesc2", 1000) //症状描述
+    function MaxLeng(obj, maxleng) {
+        $(obj).on("keyup", function () {
+
+            var num1 = $(obj).val().split("").length;
+            var $val = $(obj).val()
+            if (num1 > maxleng) {
+                num1 = maxleng;
+                $(this).val($val.substring(0, maxleng))
+            }
+            $(obj).siblings("div").find("span").text(num1)  //左侧提示字符
+        })
+    }
+
+
+    MaxLeng2("#ZYJCS", 100) //职业接触史
+    MaxLeng2("#LCBX", 100) //临床表现
+    MaxLeng2("#XYSJCJG", 100) //实验检查结果
+
+    function MaxLeng2(obj, maxleng) {
+        $(obj).on("keyup", function () {
+            var num1 = $(obj).val().split("").length;
+            var $val = $(obj).val()
+            if (num1 > maxleng) {
+                num1 = maxleng;
+                $(this).val($val.substring(0, maxleng))
+            }
+            $(obj).next().next("div").find("span").text(num1)  //左侧提示字符
+        })
+    }
+
+    //总工龄 、接害工龄 失焦事件
+    //ZGL_JHGL()
+    //function ZGL_JHGL() {
+    //    $("#ZGL_Y").on("blur", function () {
+    //        if (Number($("#ZGL_Y").val()) > 12) {
+    //            lc.layMsg("总工龄月份不能大于12月")
+    //            setTimeout(function () {
+    //                $("#ZGL_Y").val("")
+    //            }, 1500)
+    //        }
+
+
+    //    })
+    //    $("#JHGL_Y").on("blur", function () {
+    //        if (Number($("#JHGL_Y").val()) > 12) {
+    //            lc.layMsg("接害工龄月份不能大于12月")
+    //            setTimeout(function () {
+    //                $("#JHGL_Y").val("");
+    //            }, 1500)
+    //        }
+    //    })
+    //}
+
+
+    //解决回退键返回上一页问题
+    function keyCodeBackHistroy() {
+        document.getElementsByTagName("body")[0].onkeydown = function () {
+            //获取事件对象
+            var elem = event.relatedTarget || event.srcElement || event.target || event.currentTarget;
+
+            if (event.keyCode == 8) {//判断按键为backSpace键
+                //获取按键按下时光标做指向的element
+                var elem = event.srcElement || event.currentTarget;
+
+                //判断是否需要阻止按下键盘的事件默认传递
+                var name = elem.nodeName;
+
+                if (name != 'INPUT' && name != 'TEXTAREA') {
+                    return _stopIt(event);
+                }
+                var type_e = elem.type.toUpperCase();
+                if (name == 'INPUT' && (type_e != 'TEXT' && type_e != 'TEXTAREA' && type_e != 'PASSWORD' && type_e != 'FILE')) {
+                    return _stopIt(event);
+                }
+                if (name == 'INPUT' && (elem.readOnly == true || elem.disabled == true)) {
+                    return _stopIt(event);
+                }
+            }
+        }
+    }
+    function _stopIt(e) {
+        if (e.returnValue) {
+            e.returnValue = false;
+        }
+        if (e.preventDefault) {
+            e.preventDefault();
+        }
+        return false;
+    }
+    $(document).bind("click", function (e) {
+        var target = $(e.target);
+        //点击id为parentId之外的地方触发
+        //#targetClick 触发点击当前的元素
+        if (target.closest(".selectedBoxSeach").length == 0) {
+            $(".ulSelectBoxSeach").hide();
+
+        }
+    })
+    //点击需要操作的元素触发的事件
+    $(".selectedSeach").click(function () {
+        $(".ulSelectBoxSeach").show();
+    })
+</script>
